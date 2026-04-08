@@ -1,5 +1,5 @@
 {
-  "sourceFile": "../testdata/apple.mov",
+  "sourceFile": "../testdata/IMG_5179.MOV",
   "groups": [
     {
       "name": "QuickTime",
@@ -18,7 +18,7 @@
         },
         {
           "tag": "MediaDataSize",
-          "value": "109996386"
+          "value": "5642056"
         },
         {
           "tag": "MediaDataOffset",
@@ -30,11 +30,11 @@
         },
         {
           "tag": "CreateDate",
-          "value": "2026:03:18 01:11:09"
+          "value": "2026:04:08 18:18:02"
         },
         {
           "tag": "ModifyDate",
-          "value": "2026:03:18 01:11:23"
+          "value": "2026:04:08 18:18:04"
         },
         {
           "tag": "TimeScale",
@@ -42,7 +42,7 @@
         },
         {
           "tag": "Duration",
-          "value": "13.2433333333333"
+          "value": "0.783333333333333"
         },
         {
           "tag": "PreferredRate",
@@ -90,11 +90,11 @@
         },
         {
           "tag": "TrackCreateDate",
-          "value": "2026:03:18 01:11:09"
+          "value": "2026:04:08 18:18:02"
         },
         {
           "tag": "TrackModifyDate",
-          "value": "2026:03:18 01:11:23"
+          "value": "2026:04:08 18:18:04"
         },
         {
           "tag": "TrackID",
@@ -102,7 +102,7 @@
         },
         {
           "tag": "TrackDuration",
-          "value": "13.2433333333333"
+          "value": "0.783333333333333"
         },
         {
           "tag": "TrackLayer",
@@ -142,11 +142,11 @@
         },
         {
           "tag": "MediaCreateDate",
-          "value": "2026:03:18 01:11:09"
+          "value": "2026:04:08 18:18:02"
         },
         {
           "tag": "MediaModifyDate",
-          "value": "2026:03:18 01:11:23"
+          "value": "2026:04:08 18:18:04"
         },
         {
           "tag": "MediaTimeScale",
@@ -154,7 +154,7 @@
         },
         {
           "tag": "MediaDuration",
-          "value": "13.245"
+          "value": "0.783333333333333"
         },
         {
           "tag": "MediaLanguageCode",
@@ -230,7 +230,7 @@
         },
         {
           "tag": "VideoFrameRate",
-          "value": "59.9471498678747"
+          "value": "60"
         },
         {
           "tag": "HandlerType",
@@ -238,23 +238,23 @@
         },
         {
           "tag": "LensModel-eng-US",
-          "value": "iPhone 15 Pro back camera 6.765mm f/1.78"
+          "value": "iPhone 15 Pro back camera 9mm f/2.8"
         },
         {
           "tag": "FocalLengthIn35mmFormat-eng-US",
-          "value": "24"
+          "value": "78"
         },
         {
           "tag": "CameraLensIrisfnumber-eng-US",
-          "value": "F1.78"
+          "value": "F2.80"
         },
         {
           "tag": "Apple-maker-note74",
-          "value": "2"
+          "value": "3"
         },
         {
           "tag": "Apple-maker-note97",
-          "value": "24"
+          "value": "77"
         },
         {
           "tag": "TrackHeaderVersion",
@@ -262,11 +262,11 @@
         },
         {
           "tag": "TrackCreateDate",
-          "value": "2026:03:18 01:11:09"
+          "value": "2026:04:08 18:18:02"
         },
         {
           "tag": "TrackModifyDate",
-          "value": "2026:03:18 01:11:23"
+          "value": "2026:04:08 18:18:04"
         },
         {
           "tag": "TrackID",
@@ -274,7 +274,7 @@
         },
         {
           "tag": "TrackDuration",
-          "value": "13.2433333333333"
+          "value": "0.783333333333333"
         },
         {
           "tag": "TrackLayer",
@@ -294,11 +294,11 @@
         },
         {
           "tag": "MediaCreateDate",
-          "value": "2026:03:18 01:11:09"
+          "value": "2026:04:08 18:18:02"
         },
         {
           "tag": "MediaModifyDate",
-          "value": "2026:03:18 01:11:23"
+          "value": "2026:04:08 18:18:04"
         },
         {
           "tag": "MediaTimeScale",
@@ -306,7 +306,7 @@
         },
         {
           "tag": "MediaDuration",
-          "value": "13.2906666666667"
+          "value": "0.832"
         },
         {
           "tag": "MediaLanguageCode",
@@ -374,11 +374,11 @@
         },
         {
           "tag": "TrackCreateDate",
-          "value": "2026:03:18 01:11:09"
+          "value": "2026:04:08 18:18:02"
         },
         {
           "tag": "TrackModifyDate",
-          "value": "2026:03:18 01:11:23"
+          "value": "2026:04:08 18:18:04"
         },
         {
           "tag": "TrackID",
@@ -386,7 +386,7 @@
         },
         {
           "tag": "TrackDuration",
-          "value": "13.2433333333333"
+          "value": "0.783333333333333"
         },
         {
           "tag": "TrackLayer",
@@ -410,11 +410,11 @@
         },
         {
           "tag": "MediaCreateDate",
-          "value": "2026:03:18 01:11:09"
+          "value": "2026:04:08 18:18:02"
         },
         {
           "tag": "MediaModifyDate",
-          "value": "2026:03:18 01:11:23"
+          "value": "2026:04:08 18:18:04"
         },
         {
           "tag": "MediaTimeScale",
@@ -422,7 +422,7 @@
         },
         {
           "tag": "MediaDuration",
-          "value": "13.245"
+          "value": "0.783333333333333"
         },
         {
           "tag": "MediaLanguageCode",
@@ -490,11 +490,11 @@
         },
         {
           "tag": "TrackCreateDate",
-          "value": "2026:03:18 01:11:09"
+          "value": "2026:04:08 18:18:02"
         },
         {
           "tag": "TrackModifyDate",
-          "value": "2026:03:18 01:11:23"
+          "value": "2026:04:08 18:18:04"
         },
         {
           "tag": "TrackID",
@@ -502,7 +502,7 @@
         },
         {
           "tag": "TrackDuration",
-          "value": "13.2433333333333"
+          "value": "0.783333333333333"
         },
         {
           "tag": "TrackLayer",
@@ -526,11 +526,11 @@
         },
         {
           "tag": "MediaCreateDate",
-          "value": "2026:03:18 01:11:09"
+          "value": "2026:04:08 18:18:02"
         },
         {
           "tag": "MediaModifyDate",
-          "value": "2026:03:18 01:11:23"
+          "value": "2026:04:08 18:18:04"
         },
         {
           "tag": "MediaTimeScale",
@@ -538,7 +538,7 @@
         },
         {
           "tag": "MediaDuration",
-          "value": "13.245"
+          "value": "0.783333333333333"
         },
         {
           "tag": "MediaLanguageCode",
@@ -606,11 +606,11 @@
         },
         {
           "tag": "TrackCreateDate",
-          "value": "2026:03:18 01:11:09"
+          "value": "2026:04:08 18:18:02"
         },
         {
           "tag": "TrackModifyDate",
-          "value": "2026:03:18 01:11:23"
+          "value": "2026:04:08 18:18:04"
         },
         {
           "tag": "TrackID",
@@ -618,7 +618,7 @@
         },
         {
           "tag": "TrackDuration",
-          "value": "13.2433333333333"
+          "value": "0.783333333333333"
         },
         {
           "tag": "TrackLayer",
@@ -642,11 +642,11 @@
         },
         {
           "tag": "MediaCreateDate",
-          "value": "2026:03:18 01:11:09"
+          "value": "2026:04:08 18:18:02"
         },
         {
           "tag": "MediaModifyDate",
-          "value": "2026:03:18 01:11:23"
+          "value": "2026:04:08 18:18:04"
         },
         {
           "tag": "MediaTimeScale",
@@ -654,7 +654,7 @@
         },
         {
           "tag": "MediaDuration",
-          "value": "13.245"
+          "value": "0.783333333333333"
         },
         {
           "tag": "MediaLanguageCode",
@@ -722,11 +722,11 @@
         },
         {
           "tag": "TrackCreateDate",
-          "value": "2026:03:18 01:11:09"
+          "value": "2026:04:08 18:18:02"
         },
         {
           "tag": "TrackModifyDate",
-          "value": "2026:03:18 01:11:23"
+          "value": "2026:04:08 18:18:04"
         },
         {
           "tag": "TrackID",
@@ -734,7 +734,7 @@
         },
         {
           "tag": "TrackDuration",
-          "value": "13.2433333333333"
+          "value": "0.783333333333333"
         },
         {
           "tag": "TrackLayer",
@@ -754,11 +754,11 @@
         },
         {
           "tag": "MediaCreateDate",
-          "value": "2026:03:18 01:11:09"
+          "value": "2026:04:08 18:18:02"
         },
         {
           "tag": "MediaModifyDate",
-          "value": "2026:03:18 01:11:23"
+          "value": "2026:04:08 18:18:04"
         },
         {
           "tag": "MediaTimeScale",
@@ -766,7 +766,7 @@
         },
         {
           "tag": "MediaDuration",
-          "value": "13.2453"
+          "value": "0.7839"
         },
         {
           "tag": "MediaLanguageCode",
@@ -834,11 +834,11 @@
         },
         {
           "tag": "TrackCreateDate",
-          "value": "2026:03:18 01:11:09"
+          "value": "2026:04:08 18:18:02"
         },
         {
           "tag": "TrackModifyDate",
-          "value": "2026:03:18 01:11:23"
+          "value": "2026:04:08 18:18:04"
         },
         {
           "tag": "TrackID",
@@ -846,7 +846,7 @@
         },
         {
           "tag": "TrackDuration",
-          "value": "13.2433333333333"
+          "value": "0.783333333333333"
         },
         {
           "tag": "TrackLayer",
@@ -866,11 +866,11 @@
         },
         {
           "tag": "MediaCreateDate",
-          "value": "2026:03:18 01:11:09"
+          "value": "2026:04:08 18:18:02"
         },
         {
           "tag": "MediaModifyDate",
-          "value": "2026:03:18 01:11:23"
+          "value": "2026:04:08 18:18:04"
         },
         {
           "tag": "MediaTimeScale",
@@ -878,7 +878,7 @@
         },
         {
           "tag": "MediaDuration",
-          "value": "13.245"
+          "value": "0.783333333333333"
         },
         {
           "tag": "MediaLanguageCode",
@@ -946,7 +946,7 @@
         },
         {
           "tag": "LocationAccuracyHorizontal",
-          "value": "4.946966"
+          "value": "14.868696"
         },
         {
           "tag": "FullFrameRatePlaybackIntent",
@@ -970,19 +970,19 @@
         },
         {
           "tag": "CreationDate",
-          "value": "2026:03:17 20:11:08-05:00"
+          "value": "2026:04:08 11:18:02-07:00"
         },
         {
           "tag": "LensModel",
-          "value": "iPhone 15 Pro back camera 6.765mm f/1.78"
+          "value": "iPhone 15 Pro back camera 9mm f/2.8"
         },
         {
           "tag": "FocalLengthIn35mmFormat",
-          "value": "24"
+          "value": "78"
         },
         {
           "tag": "CameraLensIrisfnumber",
-          "value": "F1.78"
+          "value": "F2.80"
         }
       ]
     },
@@ -999,7 +999,7 @@
         },
         {
           "tag": "AvgBitrate",
-          "value": "66446344"
+          "value": "57620997"
         },
         {
           "tag": "GPSAltitude",
@@ -1027,7 +1027,7 @@
         },
         {
           "tag": "LensID",
-          "value": "iPhone 15 Pro back camera 6.765mm f/1.78"
+          "value": "iPhone 15 Pro back camera 9mm f/2.8"
         }
       ]
     }
