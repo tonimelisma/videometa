@@ -119,7 +119,7 @@ Bootstrap-downloadable validated fixtures remain gitignored but are restorable v
 
 | File | Size | Provenance | Golden JSON (committed) |
 |------|------|-----------|------------------------|
-| `testdata/gopro_action.mp4` | 67 MB | GoPro HERO12 Black public shared clip | `gopro_action.mp4.exiftool.json` |
+| `testdata/gopro_action.mp4` | 67 MB | GoPro HERO12 Black public shared clip (source removed 2026-11; sourceless, skips when absent) | `gopro_action.mp4.exiftool.json` |
 | `testdata/dji_inspire3_car_4k120_rec709.mov` | 561 MB | DJI Inspire 3 sample | `dji_inspire3_car_4k120_rec709.mov.exiftool.json` |
 | `testdata/dji_ronin4d_4k_prores4444_25fps.mov` | 1.19 GB | DJI Ronin 4D sample | `dji_ronin4d_4k_prores4444_25fps.mov.exiftool.json` |
 

@@ -12,9 +12,15 @@ committed_fixtures=(
 )
 
 bootstrap_fixtures=(
-  "gopro_action.mp4"
   "dji_inspire3_car_4k120_rec709.mov"
   "dji_ronin4d_4k_prores4444_25fps.mov"
+)
+
+# Validated fixtures whose public download source has disappeared. They are
+# used when present locally but cannot be restored, so their absence is not an
+# error. Keep in sync with sourcelessBootstrapFixtures in testhelpers_test.go.
+sourceless_fixtures=(
+  "gopro_action.mp4"
 )
 
 missing=()
@@ -67,4 +73,13 @@ done
 printf '\nbootstrap fixtures:\n'
 for fixture in "${bootstrap_fixtures[@]}"; do
   ls -lh "${target_dir}/${fixture}"
+done
+
+printf '\nsourceless fixtures (optional, no download source):\n'
+for fixture in "${sourceless_fixtures[@]}"; do
+  if [[ -f "${target_dir}/${fixture}" ]]; then
+    ls -lh "${target_dir}/${fixture}"
+  else
+    printf '  %s: not present\n' "${fixture}"
+  fi
 done

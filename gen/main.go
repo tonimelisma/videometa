@@ -9,7 +9,9 @@ package main
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -57,6 +59,13 @@ var goldenFixtureFiles = []string{
 	"with_gps.mp4",
 }
 
+// sourcelessFixtureFiles are validated fixtures whose public download source
+// has disappeared. Their committed goldens stay authoritative; regeneration
+// skips them when the media file is absent instead of failing.
+var sourcelessFixtureFiles = map[string]bool{
+	"gopro_action.mp4": true,
+}
+
 func main() {
 	if err := generateGoldenFiles(); err != nil {
 		fmt.Fprintf(os.Stderr, "generate golden files: %v\n", err)
@@ -69,6 +78,10 @@ func generateGoldenFiles() error {
 	for _, name := range goldenFixtureFiles {
 		videoPath := filepath.Join(testdataDir, name)
 		if _, err := os.Stat(videoPath); err != nil {
+			if errors.Is(err, fs.ErrNotExist) && sourcelessFixtureFiles[name] {
+				fmt.Fprintf(os.Stderr, "skip %s: no download source and not present locally\n", name)
+				continue
+			}
 			return fmt.Errorf("stat %s: %w", videoPath, err)
 		}
 		goldenPath := filepath.Join(testdataDir, name+".exiftool.json")

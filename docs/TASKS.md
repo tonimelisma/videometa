@@ -103,6 +103,13 @@ Refocus the package on video-native metadata only.
 | TASK-M9-04 | Add `main` release workflow that tags from `VERSION` and publishes GitHub Releases from reviewed notes | ✅ Complete | .github/workflows/release.yml |
 | TASK-M9-05 | Document and script branch-protection / release policy so release-on-merge is enforceable, not aspirational | ✅ Complete | CLAUDE.md, docs/ARCHITECTURE.md, docs/REQUIREMENTS.md, scripts/configure-branch-protection.sh |
 
+## Milestone 10: Attribution
+
+| Task | Description | Status | Files |
+|------|-------------|--------|-------|
+| TASK-M10-01 | Credit bep/imagemeta for adapted code in LICENSE, file headers, and README | ✅ Complete | LICENSE, io.go, errors.go, videometa.go, README.md |
+| TASK-M10-02 | Mark the GoPro fixture sourceless after its public share was removed, so hosted CI skips it instead of failing | ✅ Complete | testhelpers_test.go, scripts/, gen/main.go, docs/ |
+
 ---
 
 ## Backlog: Remaining Real-Video Fixtures
@@ -111,6 +118,7 @@ Refocus the package on video-native metadata only.
 |------|-------------|--------|-------|
 | TASK-BL-01 | Canon or Panasonic professional camera real fixture | Pending | testdata/, docs/FIXTURE_ACQUISITION.md |
 | TASK-BL-02 | 64-bit box-size real or crafted fixture | Pending | testdata/ |
+| TASK-BL-04 | Restore a download source for the GoPro fixture (or replace it with a new public GoPro clip and regenerate goldens), then remove it from the sourceless-fixture lists | Pending | scripts/fixture_bootstrap.tsv, scripts/check-local-fixtures.sh, testhelpers_test.go, gen/main.go |
 | TASK-BL-03 | Additional validated vendor families only if they are genuinely video/container metadata | Pending | docs/REQUIREMENTS.md |
 
 ## Notes

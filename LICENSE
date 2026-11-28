@@ -1,6 +1,16 @@
 MIT License
 
-Copyright (c) 2024 Toni Melisma
+Copyright (c) 2026 Toni Melisma
+
+Portions copyright (c) 2022 Bjørn Erik Pedersen, adapted from
+github.com/bep/imagemeta (MIT License). videometa was conceived as the
+video counterpart to imagemeta and adopts its design in these parts:
+  - the streamReader binary reader and panic-based stop flow (io.go)
+  - InvalidFormatError and IsInvalidFormat (errors.go)
+  - the Decode / Options / DecodeResult / TagInfo / Source API shape
+    (videometa.go)
+Releases up to and including v0.1.0 also contained EXIF, XMP, IPTC and
+rational-number helpers adapted from imagemeta; these were later removed.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

@@ -41,7 +41,7 @@ That script verifies the committed validated fixtures, bootstraps the downloadab
 |---|---|---|---|
 | `testdata/IMG_5179.MOV` | Apple / iPhone MOV fixture | Committed in repo | iPhone 15 Pro original recording |
 | `testdata/google.mp4` | Android phone clip with real smartphone metadata and GPS behavior | Committed in repo | Pixel 9 Pro original recording |
-| `testdata/gopro_action.mp4` | GoPro action-camera clip with real GoPro metadata | Scriptable now | [GoPro share page](https://gopro.com/v/8GodrO3G8bNK4) |
+| `testdata/gopro_action.mp4` | GoPro action-camera clip with real GoPro metadata | Source removed (2026-11); local copies only | [GoPro share page](https://gopro.com/v/8GodrO3G8bNK4) |
 | `testdata/dji_inspire3_car_4k120_rec709.mov` | DJI drone fixture | Scriptable now, downloaded locally | [DJI Inspire 3 Samples](https://www.dji.com/inspire-3/samples) |
 | `testdata/dji_ronin4d_4k_prores4444_25fps.mov` | Professional camera fixture beyond the existing Sony A6700 sample | Scriptable now, downloaded locally | [DJI Ronin 4D Samples](https://www.dji.com/ronin-4d/samples) |
 | `testdata/sony_a6700.mp4` | Sony professional-camera fixture | Committed in repo | Sony A6700 original recording |
@@ -60,7 +60,8 @@ That script verifies the committed validated fixtures, bootstraps the downloadab
 
 - Local path: `testdata/gopro_action.mp4`
 - Public page: [GoPro share page](https://gopro.com/v/8GodrO3G8bNK4)
-- Bootstrap behavior: the script parses the public share page URL, calls GoPro's public media APIs with the same `Accept` headers used by the site, and resolves a fresh signed `source` download URL on demand.
+- Status: the share was removed in 2026-11 (GoPro media API returns HTTP 404), so this fixture is no longer in `scripts/fixture_bootstrap.tsv`. Existing local copies still validate; a replacement source is tracked as TASK-BL-04.
+- Former bootstrap behavior: the script parses the public share page URL, calls GoPro's public media APIs with the same `Accept` headers used by the site, and resolves a fresh signed `source` download URL on demand.
 
 ### DJI Inspire 3
 

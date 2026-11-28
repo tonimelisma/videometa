@@ -146,7 +146,7 @@ ISOBMFF parsing is always big-endian. Vendor sub-decoders parse their own payloa
 | ARCH-TEST-05 | Hosted CI restores bootstrap-downloadable fixtures, reruns `go generate ./gen`, diffs grouped and ordered goldens, and blocks merges on format/lint/build/test/release-guard failures | REQ-NF-10 |
 | ARCH-TEST-06 | `scripts/check-local-fixtures.sh` verifies committed validated fixtures, restores public bootstrap fixtures into the current checkout, and supports hard-fail release mode via `VIDEOMETA_REQUIRE_LOCAL_FIXTURES=1` | REQ-NF-11 |
 
-The validated real-fixture corpus is split between committed fixtures (`IMG_5179.MOV`, `google.mp4`, `sony_a6700.mp4`) and bootstrap-downloadable fixtures (`gopro_action.mp4`, `dji_inspire3_car_4k120_rec709.mov`, `dji_ronin4d_4k_prores4444_25fps.mov`). Hosted CI restores the downloadable subset before running the hard gate.
+The validated real-fixture corpus is split between committed fixtures (`IMG_5179.MOV`, `google.mp4`, `sony_a6700.mp4`) and bootstrap-downloadable fixtures (`gopro_action.mp4`, `dji_inspire3_car_4k120_rec709.mov`, `dji_ronin4d_4k_prores4444_25fps.mov`). Hosted CI restores the downloadable subset before running the hard gate. `gopro_action.mp4` lost its public download source in 2026-11; it is listed as a sourceless fixture (`sourcelessBootstrapFixtures` in `testhelpers_test.go`, `sourceless_fixtures` in `scripts/check-local-fixtures.sh`, `sourcelessFixtureFiles` in `gen/main.go`), which skips instead of failing when absent, so hosted CI no longer validates GoPro against a real file until TASK-BL-04 restores a source.
 
 ---
 

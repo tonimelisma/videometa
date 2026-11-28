@@ -126,14 +126,14 @@ Public support claims in this README are backed by real video fixtures only.
 
 | Family | Current claim |
 |--------|---------------|
-| QuickTime/container-native metadata on committed fixtures plus bootstrap-downloadable GoPro/DJI real fixtures | Validated |
+| QuickTime/container-native metadata on committed fixtures plus bootstrap-downloadable DJI real fixtures (GoPro: local copies only, see `docs/FIXTURE_ACQUISITION.md`) | Validated |
 | Vendor container metadata on committed fixtures (`Pentax/moov/udta/TAGS`, Sony UUID/NRTM, GoPro `udta`/GPMF) | Validated |
 | Additional video-native routes implemented in code but lacking real-fixture evidence | Not promoted to README-level claims until validated |
 | Embedded image metadata routes | Explicit non-goal |
 
 ## Status
 
-The current release version is recorded in [`VERSION`](VERSION). `videometa` currently implements the ISOBMFF box parser, QuickTime/container-native metadata, vendor metadata families (Pentax `TAGS`, Sony UUID-PROF, Sony USMT/MTDT, Sony NRTM, GoPro `udta`/GPMF), Apple MOV metadata, Android `mdta` metadata, and codec/config extraction. Validation status is real-file-only: Apple, Google, and Sony fixtures are committed in the repo, while GoPro and DJI fixtures are restored by the bootstrap workflow. Synthetic tests remain regression coverage only and do not justify support claims.
+The current release version is recorded in [`VERSION`](VERSION). `videometa` currently implements the ISOBMFF box parser, QuickTime/container-native metadata, vendor metadata families (Pentax `TAGS`, Sony UUID-PROF, Sony USMT/MTDT, Sony NRTM, GoPro `udta`/GPMF), Apple MOV metadata, Android `mdta` metadata, and codec/config extraction. Validation status is real-file-only: Apple, Google, and Sony fixtures are committed in the repo, while DJI fixtures are restored by the bootstrap workflow. The GoPro fixture lost its public download source in 2026-11, so GoPro parity is currently validated only against local copies, not in hosted CI. Synthetic tests remain regression coverage only and do not justify support claims.
 
 ## Release Policy
 
@@ -154,6 +154,10 @@ Before `v1.0.0`, the API may change when the model improves. After `v1.0.0`, the
 
 Validation status in the docs is not an API guarantee and may change as real fixtures are added.
 
+## Acknowledgements
+
+`videometa` was conceived as the video counterpart to [bep/imagemeta](https://github.com/bep/imagemeta) by Bjørn Erik Pedersen. Its streaming reader, error type, and `Decode`/`Options` API shape are adapted from imagemeta; see `LICENSE` for details.
+
 ## License
 
-MIT
+MIT. Portions copyright (c) 2022 Bjørn Erik Pedersen; see `LICENSE`.

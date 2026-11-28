@@ -6,6 +6,10 @@
 // parity.
 package videometa
 
+// Portions of this file are adapted from github.com/bep/imagemeta,
+// Copyright (c) 2022 Bjørn Erik Pedersen, used under the MIT License.
+// See LICENSE.
+
 import (
 	"errors"
 	"fmt"

@@ -151,7 +151,7 @@ Every requirement has a unique ID (`REQ-*`) for traceability to architecture (`A
 | REQ-TEST-04 | Malformed/corrupt MP4 regression inputs | crafted inline malformed byte sequences | P1 |
 | REQ-TEST-05 | Non-fast-start MP4 (`moov` at end) | committed synthetic fixture (`testdata/nonfaststart.mp4`) | P1 |
 | REQ-TEST-06 | Android MP4 | committed real fixture (`testdata/google.mp4`) | P2 |
-| REQ-TEST-07 | GoPro MP4 | bootstrap-downloadable public GoPro HERO12 clip (`testdata/gopro_action.mp4`) | P2 |
+| REQ-TEST-07 | GoPro MP4 | public GoPro HERO12 clip (`testdata/gopro_action.mp4`); its download source was removed in 2026-11, so it is validated only where a local copy exists until a replacement source lands (TASK-BL-04) | P2 |
 | REQ-TEST-08 | DJI drone/pro camera MOV | bootstrap-downloadable public DJI Inspire 3 clip (`testdata/dji_inspire3_car_4k120_rec709.mov`) | P2 |
 | REQ-TEST-09 | Professional camera MOV/MP4 | committed Sony A6700 clip plus bootstrap-downloadable DJI Ronin 4D clip | P2 |
 | REQ-TEST-10 | MP4 with 64-bit box sizes | crafted or >4GB fixture | P2 |
@@ -232,7 +232,7 @@ Status terms used below:
 | REQ-TEST-04 | ARCH-TEST-04 | inline malformed byte slices | videometa_test.go | Implemented |
 | REQ-TEST-05 | ARCH-TEST-01 | testdata/nonfaststart.mp4 | videometa_golden_test.go | Validated |
 | REQ-TEST-06 | ARCH-TEST-01 | testdata/google.mp4 | videometa_fixture_test.go, videometa_golden_test.go | Validated |
-| REQ-TEST-07 | ARCH-TEST-01 | testdata/gopro_action.mp4 | videometa_fixture_test.go, videometa_golden_test.go | Validated |
+| REQ-TEST-07 | ARCH-TEST-01 | testdata/gopro_action.mp4 | videometa_fixture_test.go, videometa_golden_test.go | Validated locally only (no download source; not in hosted CI) |
 | REQ-TEST-08 | ARCH-TEST-01 | testdata/dji_inspire3_car_4k120_rec709.mov | videometa_fixture_test.go, videometa_golden_test.go | Validated |
 | REQ-TEST-09 | ARCH-TEST-01 | testdata/sony_a6700.mp4, testdata/dji_ronin4d_4k_prores4444_25fps.mov | videometa_fixture_test.go, videometa_golden_test.go | Validated |
 | REQ-TEST-10 | ARCH-BOX-02 | videodecoder_mp4.go | videometa_test.go | Implemented |
