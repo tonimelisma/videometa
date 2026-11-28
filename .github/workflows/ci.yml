@@ -1,35 +1,33 @@
 name: CI
 
 on:
+  pull_request:
+    # `edited`: a description fixed after the push re-runs the checks that read it. Every job runs
+    # on it, so the newest `CI gate` on a commit always reflects all the checks.
+    types: [opened, synchronize, reopened, edited]
   push:
     branches: [main]
-  pull_request:
-    branches: [main]
+  schedule:
+    # Weekly re-run on main, off the hour: new Go releases, linters, advisories and vanished
+    # fixture sources show up here. The release workflow ignores scheduled runs.
+    - cron: "37 5 * * 3"
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  release-guard:
-    name: release-guard
+  verify:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Validate release bump and notes
-        run: ./scripts/check-release-guard.sh
-
-  hosted-verify:
-    name: hosted-verify
-    runs-on: ubuntu-latest
-    needs: release-guard
     env:
+      # A missing bootstrap-downloadable fixture fails instead of skipping (ADR 0012).
       VIDEOMETA_REQUIRE_LOCAL_FIXTURES: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
+          persist-credentials: false
 
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version-file: go.mod
 
@@ -39,40 +37,56 @@ jobs:
           go install golang.org/x/tools/cmd/goimports@v0.43.0
           echo "$(go env GOPATH)/bin" >> "${GITHUB_PATH}"
 
+      - name: Install golangci-lint
+        uses: golangci/golangci-lint-action@1e7e51e771db61008b38414a730f564565cf7c20 # v9.2.0
+        with:
+          version: v2.11.4
+          install-only: true
+
       - name: Install exiftool
-        run: ./scripts/setup-exiftool.sh
+        run: script/setup-exiftool.sh
 
       - name: Cache bootstrap fixtures
-        uses: actions/cache@v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             testdata/gopro_action.mp4
             testdata/dji_inspire3_car_4k120_rec709.mov
             testdata/dji_ronin4d_4k_prores4444_25fps.mov
-          key: ${{ runner.os }}-bootstrap-fixtures-${{ hashFiles('scripts/fixture_bootstrap.tsv') }}
+          key: ${{ runner.os }}-bootstrap-fixtures-${{ hashFiles('script/fixture_bootstrap.tsv') }}
 
       - name: Restore validated fixture corpus
-        run: ./scripts/check-local-fixtures.sh
+        run: script/check-local-fixtures.sh
 
-      - name: Check formatting
-        run: ./scripts/check-format.sh
+      # Formatting, lint, CGO-free build, race tests with coverage, golden regeneration diff and
+      # process-check.
+      - name: script/verify
+        run: script/verify
 
-      - name: Lint
-        uses: golangci/golangci-lint-action@v9.2.0
+  process:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          version: v2.11.4
-          args: --timeout=5m
+          fetch-depth: 0 # pr-check diffs the pull request's base and head
+          persist-credentials: false
+      - name: process-check
+        run: script/process-check
+      - name: pr-check
+        if: github.event_name == 'pull_request'
+        run: script/pr-check
 
-      - name: Build
-        run: CGO_ENABLED=0 go build ./...
-
-      - name: Test
-        run: go test -race -coverprofile=cover.out ./...
-
-      - name: Coverage
-        run: go tool cover -func=cover.out | grep total
-
-      - name: Validate golden files
+  # The one required status check. It needs every other job and passes only when each of them
+  # succeeded or was skipped, so a cancelled or failed job can never be merged around.
+  gate:
+    name: CI gate
+    if: always()
+    needs: [verify, process]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every job passed
+        env:
+          NEEDS: ${{ toJSON(needs) }}
         run: |
-          go generate ./gen
-          git diff --exit-code -- testdata/*.exiftool.json testdata/*.exiftool.ordered.json
+          echo "$NEEDS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          echo "$NEEDS" | jq -e 'all(.[]; .result == "success" or .result == "skipped")' >/dev/null

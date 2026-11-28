@@ -1,219 +1,217 @@
-# videometa
-
-Go package for reading metadata from video files. Companion to [bep/imagemeta](https://github.com/bep/imagemeta) in spirit, but intentionally focused on video-native/container-native metadata only.
-
-## Status
-
-The current release version is recorded in `VERSION`. Implemented decoders: ISOBMFF, QuickTime native, vendor metadata families (`Pentax/moov/udta/TAGS`, Sony UUID-PROF, Sony USMT/MTDT, Sony NRTM, GoPro `udta`/GPMF), Apple MOV (`mdta` locales, `wave`/`frma`), and Android `mdta`. The collected API is lossless and namespace-preserving (`Tags` -> `SourceTags` -> `NamespaceTags`). Real-file golden coverage is maintained for committed fixtures plus bootstrap-downloadable validated fixtures; synthetic tests remain regression coverage only and do not count as validated support claims.
-
-**Explicit non-goal:** embedded image metadata payloads. If a video contains EXIF/TIFF, XMP/RDF, or IPTC-IIM payloads, `videometa` does not parse them.
-
-See `INIT.md` for project history. See `docs/` for requirements, architecture, and task plan. See `README.md` for usage.
-
-## Routing Table
-
-| When modifying... | Read first | Also consult |
-|---|---|---|
-| `videometa.go` | `docs/REQUIREMENTS.md` §2 (API) | `docs/ARCHITECTURE.md` §1 (Data Flow) |
-| `videodecoder_mp4.go` | `docs/ARCHITECTURE.md` §3 (Box Parser) | `docs/REQUIREMENTS.md` §3 (ISOBMFF, QuickTime, Vendor) |
-| `metadecoder_quicktime*.go` | `docs/ARCHITECTURE.md` §4 (Decoders) | `docs/REQUIREMENTS.md` §3 (QuickTime, Vendor) |
-| `metadecoder_sony_nrtm.go` | `docs/ARCHITECTURE.md` §4 (Decoders) | `docs/REQUIREMENTS.md` §3 (Vendor) |
-| `io.go` | `docs/ARCHITECTURE.md` §5 (streamReader) | |
-| `errors.go`, `datetime.go`, `gps.go`, `text.go`, `value.go` | `docs/ARCHITECTURE.md` §4, §6 | `docs/REQUIREMENTS.md` §2, §4 |
-| `gen/`, `testdata/` | `docs/ARCHITECTURE.md` §7 (Testing) | `docs/REQUIREMENTS.md` §5 (Test Corpus) |
-| `.github/workflows/` | `docs/ARCHITECTURE.md` §7 (Testing) | `docs/REQUIREMENTS.md` §4 (REQ-NF-10) |
-
-| Working on... | Requirements | Architecture |
-|---|---|---|
-| Public API | `docs/REQUIREMENTS.md` §2 | `docs/ARCHITECTURE.md` §1, §4 |
-| ISOBMFF box parsing | `docs/REQUIREMENTS.md` §3 (BOX) | `docs/ARCHITECTURE.md` §3 |
-| Metadata decoding | `docs/REQUIREMENTS.md` §3 | `docs/ARCHITECTURE.md` §4 |
-| I/O layer | `docs/REQUIREMENTS.md` §4 (NF-01, NF-02) | `docs/ARCHITECTURE.md` §5 |
-| Error handling | `docs/REQUIREMENTS.md` §4 (NF-06) | `docs/ARCHITECTURE.md` §6 |
-| Testing | `docs/REQUIREMENTS.md` §4, §5 | `docs/ARCHITECTURE.md` §7 |
-
-Planned work: see `docs/TASKS.md`.
-
-## Eng Philosophy
-
-- Prefer large, long-term solutions over quick fixes.
-- Never settle for "good enough for now."
-- Never treat current implementation as a reason to avoid change.
-- Modules and packages can be rethought at a whim if a better design appears. No code is sacred.
-- App hasn't been launched yet. No backwards compatibility. Ensure after refactoring the code doesn't show signs of the old architecture.
-
-### Ownership
-
-- Never leave the repo in a broken state
-- Never call issues "pre-existing"
-- If you touch a file, leave it better than you found it
-- If something is broken, fix it — don't work around it
-
-## Project-Specific Rules
-
-### exiftool Is the Source of Truth
-
-Every supported tag name and value conversion must match exiftool output. Grouped `exiftool -n -json` remains the broad parity baseline, and ordered duplicate-preserving exiftool goldens backstop repeated-tag cases. When in doubt, exiftool wins. Study `QuickTime.pm` and the vendor tag implementations exiftool uses for edge cases and value conversion logic.
-
-### Scope Discipline
-
-- `videometa` is for video-native/container-native metadata only.
-- Do not add EXIF/TIFF, XMP/RDF, or IPTC-IIM parsing back into the package.
-- Do not add container routes whose only purpose is embedded image metadata (`uuid` EXIF/XMP, `XMP_`, `meta/iloc` image payloads, EXIF `ApplicationNotes`).
-
-### Tag Name Exactness
-
-Tag names are part of the API contract. They must match exiftool output character-for-character.
-
-### Panic-Based Control Flow (Internal Only)
-
-Internal decoders use `panic(errStop)` on EOF/error, recovered at the `Decode()` boundary. Never let these panics escape the public API.
-
-### Streaming Constraint
-
-Never buffer an entire file or even an entire box into memory. `mdat` can be gigabytes. Seek or discard, never read-and-hold. Use `streamReader` helpers for binary I/O.
-
-### No CGo Invariant
-
-`go build` must work with `CGO_ENABLED=0`.
-
-### Golden File Workflow
-
-`go generate ./gen` runs exiftool on test videos and produces grouped JSON plus ordered occurrence goldens in `testdata/`. Tests compare videometa output against those committed artifacts. CI reruns exiftool to catch drift. This is the primary correctness mechanism.
-
-### Release Strategy
-
-- `videometa` releases from `main` only.
-- Every merged increment must bump `VERSION` and add `docs/releases/<VERSION>.md`.
-- Pre-`v1.0.0` semver still has meaning:
-  - patch releases (`v0.x.y`) are for bug fixes, parity fixes, internal refactors, and docs/tests with no intentional public contract change
-  - minor releases (`v0.(x+1).0`) are for any exported API change, tag-name change, source/namespace change, support-policy change, or new validated metadata family
-- No silent merges to `main`: every merge is release-producing.
-- Release notes are mandatory and reviewed in the PR, not written after the fact.
-
-### Release CI
-
-- Hosted CI is required for every PR and every release.
-- Hosted CI restores the bootstrap-downloadable validated fixtures with `scripts/check-local-fixtures.sh` before running the hard gate.
-- Bootstrap-downloadable fixture tests may skip in ordinary local development, but they must fail hard when `VIDEOMETA_REQUIRE_LOCAL_FIXTURES=1`.
-- `push` to `main` reruns hosted verification, restores the bootstrap fixtures, then publishes the Git tag and GitHub Release from `VERSION` and `docs/releases/<VERSION>.md`.
-- There is no self-hosted runner or developer-machine background service in the release path.
-
-### Fuzz Testing Mandate
-
-Every supported decoder path gets a fuzz target. The rule: no panics, no allocations > 10MB, `InvalidFormatError` for malformed container input.
-
-### Binary Format Parsing
-
-ISOBMFF is always big-endian. Always use `streamReader`'s byte-order-aware methods. Never use `encoding/binary` directly in parser code paths unless you are working on bounded local test helpers or isolated vendor payload helpers and that choice is justified.
-
-### Test Corpus Management
-
-Committed validated fixtures stay in git:
-
-- `testdata/IMG_5179.MOV`
-- `testdata/google.mp4`
-- `testdata/sony_a6700.mp4`
-
-Bootstrap-downloadable validated fixtures remain gitignored but are restorable via `scripts/check-local-fixtures.sh`:
-
-| File | Size | Provenance | Golden JSON (committed) |
-|------|------|-----------|------------------------|
-| `testdata/gopro_action.mp4` | 67 MB | GoPro HERO12 Black public shared clip (source removed 2026-11; sourceless, skips when absent) | `gopro_action.mp4.exiftool.json` |
-| `testdata/dji_inspire3_car_4k120_rec709.mov` | 561 MB | DJI Inspire 3 sample | `dji_inspire3_car_4k120_rec709.mov.exiftool.json` |
-| `testdata/dji_ronin4d_4k_prores4444_25fps.mov` | 1.19 GB | DJI Ronin 4D sample | `dji_ronin4d_4k_prores4444_25fps.mov.exiftool.json` |
-
-These bootstrap fixtures skip only in ordinary local development. Hosted CI restores them into the checkout and runs the same tests with `VIDEOMETA_REQUIRE_LOCAL_FIXTURES=1`, which turns missing validated fixtures into a hard failure. Legacy local user data such as `testdata/apple.mov` may still exist on disk, but it is no longer part of the validated corpus and must not be deleted.
-
-## Coding Conventions
-
-### General
-
-- Write comments explaining why, not what
-- Functions do one thing
-- Accept interfaces, return structs
-- No package-level mutable state
-- No magic numbers; use named constants near their usage
-- Always use named fields in struct literals
-- Unexported by default
-
-### Error Handling
-
-- Wrap with `fmt.Errorf("verb noun: %w", err)`
-- Errors cross exactly one boundary before being wrapped
-- Never swallow errors; surface handled partial failures via `Warnf`
-- Panics are internal flow control only
-- Partial failure is first-class for supported routes: one malformed vendor payload should not abort unrelated supported metadata
-
-### Dependencies
-
-- Zero runtime dependencies
-- Test dependencies: `frankban/quicktest`, `google/go-cmp`
-- Prefer stdlib when reasonable
-
-### Test Style
-
-- All assertions use quicktest
-- Every requirement-validating test must carry `// Validates: REQ-*`
-- Table-driven where appropriate, with specific assertions
-
-### Test Strategy
-
-- Test the contract, not the implementation
-- Golden files are the primary validation mechanism
-- Fuzz every supported decoder path
-- Benchmarks are required
-
-## Dev Process
-
-Work is done in increments. Do not ask permission, do not skip steps.
-
-### Step 1: Claim work
-
-1. Read `docs/TASKS.md` for the next milestone.
-2. Read the governing docs.
-3. Evaluate whether foundational improvements are needed before starting.
-
-### Step 2: Set up worktree
-
-1. Create a worktree.
-2. Create a branch named `<type>/<task-name>`.
-3. Committed validated fixtures are already present in the worktree. If you need the bootstrap-downloadable validated fixtures, run `./scripts/check-local-fixtures.sh`.
-4. All changes go through PRs.
-
-### Step 3: Develop with TDD
-
-All development follows strict red/green/refactor TDD. Mandatory regression tests for every bug fix.
-
-### Step 4: Update docs
-
-Mandatory:
-
-- Update architecture/requirements if behavior or constraints changed.
-- Update `docs/TASKS.md`.
-- Keep the traceability matrix current.
-- Bump `VERSION` and add `docs/releases/<VERSION>.md` for every release-producing increment.
-
-### Step 5: Self-verify
-
-Re-read the governing design doc. Produce a compliance report listing each spec item, whether it was implemented in full, partially, or not at all, and how.
-
-### Step 6: Code review checklist
-
-Self-review every change against coding standards before Definition of Done.
-
-### Step 7: Definition of Done
-
-After each increment, run through the entire checklist. If something fails, fix and rerun from the top. When complete, present this checklist to the human with pass/fail status for each item.
-
-1. [ ] Format: `gofumpt -w . && goimports -local github.com/tonimelisma/videometa -w .`
-2. [ ] Lint: `golangci-lint run`
-3. [ ] Build: `CGO_ENABLED=0 go build ./...`
-4. [ ] Unit tests: `go test -race -coverprofile=/tmp/cover.out ./...`
-5. [ ] Coverage: `go tool cover -func=/tmp/cover.out | grep total`
-6. [ ] Golden file validation: `go generate ./gen` produces no diff
-7. [ ] Docs updated: `CLAUDE.md`, `docs/`, `README.md` as needed
-8. [ ] Release metadata updated: `VERSION` bumped and `docs/releases/<VERSION>.md` added
-9. [ ] Push and CI green: push branch, open PR, enable auto-merge, watch checks
-10. [ ] Cleanup: remove worktree, delete local branch, prune, and fast-forward root `main`
-11. [ ] Increment report: summarize changes, plan deviations, top-up recommendations, unfixed items
+# CLAUDE.md
+
+## What this is
+
+`videometa` is a pure-Go library that reads video-native and container-native metadata from
+MP4/MOV (ISOBMFF) files: QuickTime metadata, Apple and Android `mdta`, vendor families (Pentax
+`TAGS`, Sony UUID-PROF, USMT/MTDT and NRTM, GoPro `udta`/GPMF) and the video configuration
+(dimensions, duration, rotation, codec). It ships as a Go module (`github.com/tonimelisma/videometa`),
+tagged `vX.Y.Z`; exiftool is its correctness oracle. It is a companion to
+[bep/imagemeta](https://github.com/bep/imagemeta) in spirit; usage is in `README.md`.
+
+## Working style
+
+- When it is clear what is wanted, do it. Ask only for what only the user can do, or for a real
+  product choice nobody has made yet.
+- Don't end a turn with a summary announcing the next step, an offer to continue, or a list of
+  decisions that block nothing: take the next step.
+- Stop only when nothing can move forward without the user, or when what blocks you is
+  deliberately protected (a permission, a ruleset, a secret). Then say exactly what is needed.
+- Still confirm destructive or irreversible actions outside the normal flow (deleting data,
+  rewriting history, changing settings); the normal flow (branch, commit, PR, merge, release) is
+  not one of them.
+
+## Product invariants
+
+- Zero runtime dependencies; `go build` works with `CGO_ENABLED=0`.
+  ([ADR 0001](docs/adr/0001-zero-runtime-dependencies-pure-go.md))
+- The public API is lossless: tags keep source, namespace, tag and decode order; nothing flattens
+  or overwrites. ([ADR 0002](docs/adr/0002-lossless-namespace-aware-tag-collection.md))
+- exiftool is the source of truth: tag names match it character for character and values match
+  `exiftool -n`; when in doubt, exiftool wins (study `QuickTime.pm` and the vendor modules for edge
+  cases). ([ADR 0004](docs/adr/0004-exiftool-is-the-source-of-truth.md))
+- Streaming only: never buffer an entire file or an entire box; `mdat` can be gigabytes. Seek or
+  discard through the `streamReader` helpers.
+  ([ADR 0005](docs/adr/0005-streaming-readseeker-with-reader-fallback.md))
+- Partial failure is first-class: unknown boxes are skipped, a malformed supported payload warns
+  through `Warnf` and never aborts unrelated metadata, and nothing panics past `Decode()`.
+  ([ADR 0006](docs/adr/0006-best-effort-partial-decoding.md))
+- `QUICKTIME` and `VENDOR` are the tag sources; namespace strings are stable route identities and
+  part of the API. ([ADR 0011](docs/adr/0011-source-taxonomy-and-namespace-contract.md))
+- A support claim needs real-fixture evidence; synthetic media is regression coverage only.
+  ([ADR 0012](docs/adr/0012-real-fixtures-back-support-claims.md))
+- Embedded image metadata (EXIF/TIFF, XMP/RDF, IPTC-IIM), and container routes whose only purpose
+  is carrying it (`uuid` EXIF/XMP, `XMP_`, `meta/iloc` image payloads, EXIF `ApplicationNotes`),
+  are out of scope and never added back.
+  ([ADR 0013](docs/adr/0013-embedded-image-metadata-is-a-non-goal.md))
+
+## Engineering philosophy
+
+- No compatibility shims. When a structure is wrong, replace it and migrate its callers in the
+  same change.
+- The smallest correct design. Simplicity first; measure before optimizing, never optimize on a
+  hunch.
+- One owner per fact, per mutation and per side effect. Two places that know the same thing will
+  disagree.
+- Abstractions only at real boundaries (a process, a network, a storage format, a platform), not
+  in anticipation.
+- Don't guess and don't fabricate: an unknown API, path, value or result is looked up, measured or
+  reported as unknown.
+- You own the repository. Nothing is "pre-existing" or someone else's problem, and red CI is never
+  waived: it is fixed first.
+- Comments and docs describe current behavior and why it is that way, never its history.
+- Pre-1.0 and unlaunched: no backwards compatibility. After a refactor the code shows no trace of
+  the old architecture; no module is sacred when a better design appears.
+
+## Engineering practices
+
+- Test first. A change in behavior starts with a test that fails without it.
+- Every bug, CI failure and review finding gets a regression test, seen failing before the fix;
+  quote its red output in the PR.
+- The instrumentation flywheel, every increment:
+  - Never guess a bug's cause. If the logs and metrics can't explain it, add the instrumentation
+    first, so this occurrence or the next one is diagnosable, then fix.
+  - Never guess at performance: measure, keep a baseline, optimize, and report before and after.
+  - Even when nothing is blocked, review the instrumentation on every path you touched: add what
+    was missing, remove what is noise.
+- Tests are hermetic: temporary directories and fixtures, never the developer's real data, config
+  or accounts.
+- Golden files are the primary correctness mechanism: `go generate ./gen` runs exiftool on the
+  fixture allowlist and writes grouped JSON plus ordered occurrence goldens to `testdata/`; tests
+  compare against them and CI regenerates and diffs them.
+- Every supported decoder path has a fuzz target: no panics, no allocation over 10 MB, and
+  `InvalidFormatError` for malformed container input. Benchmarks cover the streaming-sensitive
+  paths.
+- Internal decoders stop with `panic(errStop)` on EOF or error, recovered at the `Decode()`
+  boundary; such panics never escape the public API.
+- ISOBMFF is big-endian: use `streamReader`'s byte-order-aware reads; `encoding/binary` only in
+  bounded test helpers or isolated vendor payload helpers, with the reason in a comment.
+- Assertions use `frankban/quicktest`; table-driven where it helps, with specific assertions.
+  Every requirement-validating test carries `// Validates: REQ-...`.
+- Go style: comments say why, functions do one thing, accept interfaces and return structs, no
+  package-level mutable state, named constants instead of magic numbers, named fields in struct
+  literals, unexported by default. Wrap errors as `fmt.Errorf("verb noun: %w", err)`, once per
+  boundary; never swallow one — a handled partial failure goes to `Warnf`.
+- Fixtures: committed validated fixtures are `testdata/IMG_5179.MOV`, `testdata/google.mp4` and
+  `testdata/sony_a6700.mp4`. The large public DJI samples are gitignored and restored by
+  `script/check-local-fixtures.sh`; their tests skip when absent unless
+  `VIDEOMETA_REQUIRE_LOCAL_FIXTURES=1`, which CI sets. The GoPro clip lost its download source and
+  is sourceless: it always skips when absent. Acquisition rules are in `docs/fixture-acquisition.md`.
+
+## Commands
+
+```sh
+script/verify                       # everything CI checks, in one command (run before every push)
+CGO_ENABLED=0 go build ./...        # fast compile check
+go test -race ./...                 # the whole test suite
+go test -run TestName ./...         # one test by name
+gofumpt -w . && goimports -local github.com/tonimelisma/videometa -w .   # format
+golangci-lint run                   # lint
+go generate ./gen                   # regenerate the exiftool goldens (needs exiftool)
+script/check-local-fixtures.sh      # verify committed fixtures, download the bootstrap ones
+script/setup-exiftool.sh            # install the pinned exiftool
+script/process-check                # requirements, tests and doc links agree
+script/stage start | pre-merge <PR> | post-merge <PR>
+```
+
+## Where docs live
+
+- `docs/index.md` maps every doc. Requirements live in `docs/requirements.md`: stable IDs, one
+  EARS sentence each, current behavior only, each `[verified]` by a test tagged
+  `Validates: <ID>` or `unverified: <why>`. Future work lives in GitHub issues, not in docs.
+- `docs/architecture.md` says how the code is built and why; `docs/adr/NNNN-title.md` records each
+  decision (superseded, never deleted); `docs/lessons.md` holds rules learned and open problems,
+  and is pruned when they are resolved.
+- Update the docs and this file in the same PR as the code they describe.
+- Here also: `[real-fixture]` on a requirement marks a public support claim
+  (`requirements_traceability_test.go` checks it); `docs/fixture-acquisition.md` holds fixture
+  sources; `docs/research/` holds dated background; `docs/releases/` holds optional release notes.
+
+## Increment lifecycle
+
+1. **Start**: `script/stage start`. Anything red on main or in the last scheduled run, and any
+   unanswered review comment on recent PRs, is fixed before new work. Read the open issues.
+2. **Ready**: write the Definition of Ready in the PR body: the problem, requirement IDs or
+   issue, acceptance criteria, what is out of scope.
+3. **Test first**, then implement with the instrumentation flywheel.
+4. **Verify** with the one verify command; it must be green before pushing.
+5. **Docs** (requirements, architecture, ADRs, lessons, this file) in the same PR.
+6. **Land**: PR, wait for `CI gate`, squash-merge, which releases (see Git, CI and PRs).
+7. **Report**: after the merge, one PR comment with the Definition of Done checklist and the final
+   increment report (below).
+
+A plan that spans several increments lives in a GitHub tracking issue with a checklist, never in
+a file. Never committed: per-PR report or readiness files, session state or resume files, ledgers
+of merged PRs. That information belongs in the PR and its comments.
+
+## Git, CI and PRs
+
+- One branch per increment, cut from a fresh `origin/main`, named `feat/`, `fix/`, `docs/`,
+  `chore/`, `refactor/` or `perf/` plus a short topic. Never reuse a branch after its PR merged;
+  never name a branch for the tool that wrote it.
+- Every change lands through a PR whose body fills `.github/pull_request_template.md`. CI checks
+  the body, and that a PR titled `fix...` changes a test.
+- `CI gate` is the one required check: a job that needs every other job. Wait for it
+  (`script/stage pre-merge <PR>`), and fix every failure; never bypass it.
+- Squash-merge as soon as `CI gate` is green, without asking: in a cloud session with
+  `gh api -X PUT repos/<owner>/<repo>/pulls/<N>/merge -f merge_method=squash -f sha=<head sha>`
+  (`script/stage post-merge <PR>` does this); locally with `gh pr merge --auto --squash`.
+- Merging to main releases; nobody tags or publishes by hand.
+- The cloud sessions' GitHub proxy refuses tag pushes, branch deletion and GraphQL: use the REST
+  API (`gh api`), and leave branch deletion to GitHub's delete-on-merge and the branch-cleanup
+  workflow.
+- Commit messages: an imperative subject saying what changed; the body says why.
+- CI (`.github/workflows/ci.yml`): `verify` installs the pinned exiftool, restores the bootstrap
+  fixtures (cached by `script/fixture_bootstrap.tsv`) and runs `script/verify` with
+  `VIDEOMETA_REQUIRE_LOCAL_FIXTURES=1`; `process` runs `script/process-check` and, on PRs,
+  `script/pr-check`; `CI gate` needs both. It also runs weekly on main (Wednesday 05:37 UTC).
+- Release (`.github/workflows/release.yml`, [ADR 0014](docs/adr/0014-release-every-green-main-commit.md)):
+  when CI succeeds on a push to main, it tags that commit `v<series>.<next patch>` and publishes
+  the GitHub Release, with `docs/releases/<tag>.md` as the body if that file exists at the commit
+  and generated notes otherwise. It never re-runs verification and never releases an already
+  tagged commit. `VERSION` holds the series (`0.2`); start a new series by editing it in a PR.
+  Pre-1.0, an exported API, tag-name, namespace or support-policy change, or a new validated
+  metadata family, starts a new minor series; everything else ships as the next patch.
+
+## Privacy review
+
+Before every commit, read your own staged diff (`git diff --cached`) and remove anything private
+about the maintainer, their family or their computers: people's names, addresses, personal email
+addresses and accounts, hostnames, home-directory paths, IP addresses, tenant, client or vault
+IDs, real personal documents or photos. Use neutral stand-ins in tests and examples. There is no
+list of private terms to check against: judge the diff.
+
+## Definition of Done
+
+An increment is done when every line holds; the final report marks each ✅ or ❌ with evidence:
+
+- [ ] Start stage clean: main CI, the last scheduled run and recent review comments were green or
+      fixed first.
+- [ ] Tests first; the regression test's red output before the fix is quoted.
+- [ ] The verify command is green, and CI is green on the final commit.
+- [ ] Traceability and doc checks (`script/process-check`, `script/pr-check`) are green.
+- [ ] Docs and CLAUDE.md are updated in the same PR.
+- [ ] Instrumentation reviewed on touched paths: what was added, what removed, or why it is
+      adequate.
+- [ ] Privacy review done on every commit's staged diff.
+- [ ] Every review thread is answered or resolved.
+- [ ] Merged; main CI green; the release it produced is linked.
+- [ ] Clean up: only main and open PRs' branches remain on the remote; the working tree is clean.
+
+### Final increment report
+
+One PR comment after the merge, with these parts:
+
+1. **Done / not done**: what the increment delivered, and anything left out.
+2. **Definition of Ready**: as written, and whether it held.
+3. **Requirements, ADRs and docs**: IDs added, changed or retired; ADRs; docs touched.
+4. **Design decisions**: each with the alternatives considered and why they lost.
+5. **Verification evidence**: commands, CI run links and durations, release link.
+6. **Regression test**: name and red output before the fix (or "no bug fixed").
+7. **Diagnosis**: for a bug, the root cause and how it was established.
+8. **Instrumentation**: added, removed, and gaps still open.
+9. **Performance**: before and after numbers, or "not touched".
+10. **Privacy review**: done on every commit; anything removed.
+11. **Smells**: what looked wrong but was out of scope.
+12. **Follow-ups**: each filed as an issue, linked.
+13. **Definition of Done**: the checklist above, each line ✅ or ❌ with evidence.

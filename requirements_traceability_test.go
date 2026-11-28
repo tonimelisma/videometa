@@ -12,11 +12,13 @@ import (
 	qt "github.com/frankban/quicktest"
 )
 
-type traceabilityRow struct {
-	requirement string
-	testFile    string
-	status      string
-}
+// validatesTag is spelled in two halves so that script/process-check, which reads every
+// test file for the tag, does not take this source line for a tag naming no requirement.
+const validatesTag = "Validates" + ":"
+
+// realFixtureMarker in docs/requirements.md marks a requirement as a public support claim,
+// which only a test reading a real media fixture may validate (ADR 0012).
+const realFixtureMarker = "[real-fixture]"
 
 type traceabilityEvidence struct {
 	file        string
@@ -28,7 +30,7 @@ type traceabilityEvidence struct {
 func TestRequirementsDeclareEmbeddedImageMetadataNonGoal(t *testing.T) {
 	c := qt.New(t)
 
-	data, err := os.ReadFile("docs/REQUIREMENTS.md")
+	data, err := os.ReadFile("docs/requirements.md")
 	c.Assert(err, qt.IsNil)
 
 	text := string(data)
@@ -39,130 +41,78 @@ func TestRequirementsDeclareEmbeddedImageMetadataNonGoal(t *testing.T) {
 }
 
 // Validates: REQ-API-01, REQ-NF-04
-func TestTraceabilityRowsReferenceExistingValidatingTests(t *testing.T) {
+func TestRealFixtureClaimsUseRealFixtureEvidence(t *testing.T) {
 	c := qt.New(t)
 
-	rows := loadTraceabilityRows(c)
-	allowedStatuses := []string{"Validated", "Implemented", "Static", "Config", "Pending"}
+	claims := loadRealFixtureClaims(c)
+	c.Assert(claims, qt.Not(qt.HasLen), 0, qt.Commentf("docs/requirements.md marks no requirement %s", realFixtureMarker))
+
+	evidence := collectAllTraceabilityEvidence(c)
 	var offenders []string
-	for _, row := range rows {
-		statusOK := false
-		for _, status := range allowedStatuses {
-			if strings.Contains(row.status, status) {
-				statusOK = true
-				break
-			}
-		}
-		if !statusOK {
-			offenders = append(offenders, row.requirement+" has unsupported status "+row.status)
-			continue
-		}
-
-		files := splitCommaSeparatedList(row.testFile)
-		if len(files) == 0 {
-			continue
-		}
-
-		for _, file := range files {
-			if _, err := os.Stat(file); err != nil {
-				offenders = append(offenders, row.requirement+" cites missing test file "+file)
-				continue
-			}
-
-			evidence := collectTraceabilityEvidence(c, file)
-			if len(evidence[row.requirement]) == 0 {
-				offenders = append(offenders, row.requirement+" cites "+file+" but the file has no // Validates comment for it")
-			}
-		}
-	}
-
-	c.Assert(offenders, qt.HasLen, 0, qt.Commentf("traceability matrix issues:\n%s", strings.Join(offenders, "\n")))
-}
-
-// Validates: REQ-API-01, REQ-NF-04
-func TestValidatedRequirementsUseRealFixtureEvidence(t *testing.T) {
-	c := qt.New(t)
-
-	rows := loadTraceabilityRows(c)
-	var offenders []string
-
-	for _, row := range rows {
-		if !strings.Contains(row.status, "Validated") {
-			continue
-		}
-
-		files := splitCommaSeparatedList(row.testFile)
+	for _, requirement := range claims {
 		hasRealFixtureEvidence := false
-		for _, file := range files {
-			for _, evidence := range collectTraceabilityEvidence(c, file)[row.requirement] {
-				if evidence.realFixture {
-					hasRealFixtureEvidence = true
-					break
-				}
-			}
-			if hasRealFixtureEvidence {
+		for _, e := range evidence[requirement] {
+			if e.realFixture {
+				hasRealFixtureEvidence = true
 				break
 			}
 		}
-
 		if !hasRealFixtureEvidence {
-			offenders = append(offenders, row.requirement+" -> "+row.testFile+" ["+row.status+"]")
+			offenders = append(offenders, requirement)
 		}
 	}
 
-	c.Assert(offenders, qt.HasLen, 0, qt.Commentf("validated rows without real-fixture evidence:\n%s", strings.Join(offenders, "\n")))
+	c.Assert(offenders, qt.HasLen, 0, qt.Commentf("%s requirements without a validating test on a real fixture:\n%s", realFixtureMarker, strings.Join(offenders, "\n")))
 }
 
-func loadTraceabilityRows(c *qt.C) map[string]traceabilityRow {
+// loadRealFixtureClaims returns the IDs of the requirements whose declaration (the list item
+// starting with the bold ID, through its continuation lines) carries realFixtureMarker.
+func loadRealFixtureClaims(c *qt.C) []string {
 	c.Helper()
 
-	data, err := os.ReadFile("docs/REQUIREMENTS.md")
+	data, err := os.ReadFile("docs/requirements.md")
 	c.Assert(err, qt.IsNil)
 
-	rows := make(map[string]traceabilityRow)
+	var claims []string
+	current, block := "", ""
+	flush := func() {
+		if current != "" && strings.Contains(block, realFixtureMarker) {
+			claims = append(claims, current)
+		}
+		current, block = "", ""
+	}
 	for _, line := range strings.Split(string(data), "\n") {
-		line = strings.TrimSpace(line)
-		if !strings.HasPrefix(line, "| REQ-") {
+		trimmed := strings.TrimSpace(line)
+		if strings.HasPrefix(trimmed, "- **REQ-") {
+			flush()
+			rest := strings.TrimPrefix(trimmed, "- **")
+			current = rest[:strings.Index(rest, "**")]
+			block = rest
 			continue
 		}
-
-		fields := splitMarkdownRow(line)
-		if len(fields) < 5 {
+		if trimmed == "" || strings.HasPrefix(trimmed, "#") || strings.HasPrefix(trimmed, "- ") {
+			flush()
 			continue
 		}
-		rows[fields[0]] = traceabilityRow{
-			requirement: fields[0],
-			testFile:    fields[3],
-			status:      fields[4],
-		}
+		block += " " + trimmed
 	}
-	return rows
+	flush()
+	return claims
 }
 
-func splitMarkdownRow(line string) []string {
-	parts := strings.Split(line, "|")
-	fields := make([]string, 0, len(parts))
-	for _, part := range parts {
-		part = strings.TrimSpace(part)
-		if part == "" {
-			continue
-		}
-		fields = append(fields, part)
-	}
-	return fields
-}
+func collectAllTraceabilityEvidence(c *qt.C) map[string][]traceabilityEvidence {
+	c.Helper()
 
-func splitCommaSeparatedList(value string) []string {
-	parts := strings.Split(value, ",")
-	result := make([]string, 0, len(parts))
-	for _, part := range parts {
-		part = strings.TrimSpace(part)
-		if part == "" || part == "—" {
-			continue
+	files, err := filepath.Glob("*_test.go")
+	c.Assert(err, qt.IsNil)
+
+	all := make(map[string][]traceabilityEvidence)
+	for _, file := range files {
+		for requirement, evidence := range collectTraceabilityEvidence(c, file) {
+			all[requirement] = append(all[requirement], evidence...)
 		}
-		result = append(result, part)
 	}
-	return result
+	return all
 }
 
 func collectTraceabilityEvidence(c *qt.C, file string) map[string][]traceabilityEvidence {
@@ -232,10 +182,10 @@ func validatedRequirementsFromComment(commentText string) []string {
 	var requirements []string
 	for _, line := range lines {
 		line = strings.TrimSpace(line)
-		if !strings.HasPrefix(line, "Validates:") {
+		if !strings.HasPrefix(line, validatesTag) {
 			continue
 		}
-		for _, requirement := range strings.Split(strings.TrimSpace(strings.TrimPrefix(line, "Validates:")), ",") {
+		for _, requirement := range strings.Split(strings.TrimSpace(strings.TrimPrefix(line, validatesTag)), ",") {
 			requirement = strings.TrimSpace(requirement)
 			if requirement != "" {
 				requirements = append(requirements, requirement)

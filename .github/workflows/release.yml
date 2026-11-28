@@ -1,102 +1,124 @@
+# Publishes a GitHub Release for every commit that lands on main and passes CI (ADR 0014).
+#
+# It does not re-run verification: it runs only after CI succeeded on that exact commit. The
+# version is the next patch of the series in VERSION (MAJOR.MINOR): the highest existing
+# vMAJOR.MINOR.N tag plus one, or vMAJOR.MINOR.0 for a new series. A commit that already carries a
+# release tag is not released again, so re-running this workflow is safe. Notes come from
+# docs/releases/<tag>.md at that commit when the file exists, else from GitHub's generated notes.
+# This is the only workflow that creates tags or releases.
 name: Release
 
 on:
-  push:
-    branches: [main]
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+  # A retry for main's head, allowed only when CI passed on it.
+  workflow_dispatch:
+
+permissions: {}
+
+# One release at a time, so two runs can never claim the same version.
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
-  hosted-release-verify:
-    name: hosted-release-verify
+  release:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
-    env:
-      VIDEOMETA_REQUIRE_LOCAL_FIXTURES: "1"
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: go.mod
-
-      - name: Install formatting tools
-        run: |
-          go install mvdan.cc/gofumpt@v0.9.2
-          go install golang.org/x/tools/cmd/goimports@v0.43.0
-          echo "$(go env GOPATH)/bin" >> "${GITHUB_PATH}"
-
-      - name: Install exiftool
-        run: ./scripts/setup-exiftool.sh
-
-      - name: Cache bootstrap fixtures
-        uses: actions/cache@v4
-        with:
-          path: |
-            testdata/gopro_action.mp4
-            testdata/dji_inspire3_car_4k120_rec709.mov
-            testdata/dji_ronin4d_4k_prores4444_25fps.mov
-          key: ${{ runner.os }}-bootstrap-fixtures-${{ hashFiles('scripts/fixture_bootstrap.tsv') }}
-
-      - name: Restore validated fixture corpus
-        run: ./scripts/check-local-fixtures.sh
-
-      - name: Validate release bump and notes
-        run: ./scripts/check-release-guard.sh
-
-      - name: Check formatting
-        run: ./scripts/check-format.sh
-
-      - name: Lint
-        uses: golangci/golangci-lint-action@v9.2.0
-        with:
-          version: v2.11.4
-          args: --timeout=5m
-
-      - name: Build
-        run: CGO_ENABLED=0 go build ./...
-
-      - name: Test
-        run: go test -race -coverprofile=cover.out ./...
-
-      - name: Coverage
-        run: go tool cover -func=cover.out | grep total
-
-      - name: Validate golden files
-        run: |
-          go generate ./gen
-          git diff --exit-code -- testdata/*.exiftool.json testdata/*.exiftool.ordered.json
-
-  publish-release:
-    name: publish-release
-    runs-on: ubuntu-latest
-    needs: hosted-release-verify
     permissions:
       contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Create tag and GitHub Release
+      - name: Refuse anything but main
         env:
-          GH_TOKEN: ${{ github.token }}
+          REF: ${{ github.ref }}
         run: |
-          version="$(tr -d '[:space:]' < VERSION)"
-          notes_file="docs/releases/${version}.md"
-
-          git fetch --tags --force origin
-          if git rev-parse "${version}" >/dev/null 2>&1 || git ls-remote --exit-code --tags origin "refs/tags/${version}" >/dev/null 2>&1; then
-            echo "release tag ${version} already exists"
+          if [ "$REF" != "refs/heads/main" ]; then
+            echo "::error::Releases are published only from refs/heads/main, not $REF"
             exit 1
           fi
 
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Choose the commit
+        id: commit
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_SHA: ${{ github.event.workflow_run.head_sha }}
+          MAIN_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = workflow_dispatch ]; then
+            sha="$MAIN_SHA"
+            ci="$(gh api "repos/${GH_REPO}/actions/workflows/ci.yml/runs?head_sha=${sha}&event=push&status=success&per_page=1" \
+              --jq '.total_count')"
+            if [ "$ci" = 0 ]; then
+              echo "::error::CI has not passed on main ${sha}"
+              exit 1
+            fi
+          else
+            sha="$RUN_SHA"
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
 
-          git tag -a "${version}" -m "Release ${version}" "${GITHUB_SHA}"
-          git push origin "${version}"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.commit.outputs.sha }}
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
 
-          gh release create "${version}" \
-            --title "${version}" \
-            --notes-file "${notes_file}" \
-            --target "${GITHUB_SHA}"
+      - name: Choose the version
+        id: version
+        env:
+          SHA: ${{ steps.commit.outputs.sha }}
+        run: |
+          set -euo pipefail
+          series="$(tr -d '[:space:]' < VERSION)"
+          if ! [[ "$series" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::error::VERSION must hold the series MAJOR.MINOR, got '$series'"
+            exit 1
+          fi
+          existing="$(git tag --points-at "$SHA" --list 'v*.*.*')"
+          if [ -n "$existing" ]; then
+            echo "$SHA is already released as $existing; nothing to do."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          last="$(git tag --list "v${series}.*" | grep -E "^v${series//./\\.}\.(0|[1-9][0-9]*)$" \
+            | sed "s/^v${series}\.//" | sort -n | tail -n 1 || true)"
+          if [ -z "$last" ]; then
+            version="v${series}.0"
+          else
+            version="v${series}.$((last + 1))"
+          fi
+          highest="$(git tag --list 'v*.*.*' --sort=-version:refname | head -n 1)"
+          if [ -n "$highest" ] && [ "$(printf '%s\n%s\n' "$highest" "$version" | sort -V | tail -n 1)" != "$version" ]; then
+            echo "::error::$version would be below the highest tag $highest; raise the series in VERSION"
+            exit 1
+          fi
+          echo "commit $SHA, series $series, releasing $version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
+      - name: Tag and publish
+        if: steps.version.outputs.skip == 'false'
+        env:
+          SHA: ${{ steps.commit.outputs.sha }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          notes="docs/releases/${VERSION}.md"
+          if [ -s "$notes" ]; then
+            gh release create "$VERSION" --title "$VERSION" --target "$SHA" --notes-file "$notes"
+          else
+            gh release create "$VERSION" --title "$VERSION" --target "$SHA" --generate-notes
+          fi
+          gh api "repos/${GH_REPO}/releases/tags/${VERSION}" --jq '"published \(.tag_name) \(.html_url)"'

@@ -47,7 +47,7 @@ done
 if (( need_bootstrap )); then
   (
     cd "${repo_root}"
-    ./scripts/bootstrap-fixtures.sh
+    ./script/bootstrap-fixtures.sh
   )
 fi
 

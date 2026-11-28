@@ -9,11 +9,11 @@ manifest="${script_dir}/fixture_bootstrap.tsv"
 usage() {
   cat <<'EOF'
 Usage:
-  ./scripts/bootstrap-fixtures.sh
-  ./scripts/bootstrap-fixtures.sh --list
-  ./scripts/bootstrap-fixtures.sh --help
+  ./script/bootstrap-fixtures.sh
+  ./script/bootstrap-fixtures.sh --list
+  ./script/bootstrap-fixtures.sh --help
 
-By default, downloads every fixture listed in scripts/fixture_bootstrap.tsv into
+By default, downloads every fixture listed in script/fixture_bootstrap.tsv into
 the repo's testdata/ directory. Existing files with the expected byte size are
 left untouched. Downloads are resumable. Smaller fixtures are downloaded first
 so common validation assets are restored quickly.
@@ -262,5 +262,5 @@ Bootstrap complete.
 These downloads are bootstrap-downloadable validated fixtures. They are
 gitignored on purpose, but hosted CI and local release verification rely on
 them being restorable from this script.
-For the remaining manual-only fixtures, see docs/FIXTURE_ACQUISITION.md.
+For the remaining manual-only fixtures, see docs/fixture-acquisition.md.
 EOF

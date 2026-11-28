@@ -117,7 +117,7 @@ func TestStreamReaderSkipSeekable(t *testing.T) {
 	c.Assert(sr.read1(), qt.Equals, uint8(0x42))
 }
 
-// Validates: ARCH-IO-05, REQ-API-03
+// Validates: REQ-API-03
 func TestStreamReaderSkipNonSeekable(t *testing.T) {
 	c := qt.New(t)
 	data := []byte{0x00, 0x00, 0x00, 0x00, 0x42}
@@ -188,7 +188,7 @@ func TestStreamReaderPanicOnEOF(t *testing.T) {
 	c.Assert(sr.readErr, qt.ErrorIs, io.EOF)
 }
 
-// Validates: ARCH-IO-02
+// Validates: REQ-VENDOR-01
 func TestStreamReaderByteOrderSwitch(t *testing.T) {
 	c := qt.New(t)
 	// 0x0100 big-endian = 256, little-endian = 1.

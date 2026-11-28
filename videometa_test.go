@@ -324,7 +324,7 @@ func TestShouldHandleTag(t *testing.T) {
 	c.Assert(tags["TimeScale"].Value, qt.Equals, uint32(1000))
 }
 
-// Validates: ARCH-IO-05, REQ-API-03
+// Validates: REQ-API-03
 func TestDecodeWithIOReaderFallback(t *testing.T) {
 	c := qt.New(t)
 
@@ -1007,7 +1007,7 @@ func TestBestEffortPartial(t *testing.T) {
 		qt.Commentf("moov tags should be emitted after skipping small mdat"))
 }
 
-// Validates: ARCH-IO-05, REQ-API-18
+// Validates: REQ-API-18
 func TestReaderOnlyLargeMdat(t *testing.T) {
 	c := qt.New(t)
 

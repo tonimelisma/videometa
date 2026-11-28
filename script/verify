@@ -1,0 +1,29 @@
+#!/bin/sh
+# Everything CI checks, in one command: formatting (gofumpt, goimports), golangci-lint, a CGO-free
+# build, the race-enabled tests with coverage, the exiftool golden regeneration diff, and the
+# requirement/doc traceability check. Run before every push.
+#
+# Needs gofumpt, goimports, golangci-lint and exiftool on PATH (script/setup-exiftool.sh installs
+# the pinned exiftool). CI also restores the bootstrap-downloadable fixtures first
+# (script/check-local-fixtures.sh) and sets VIDEOMETA_REQUIRE_LOCAL_FIXTURES=1, so a missing one
+# fails instead of skipping.
+set -eu
+cd "$(dirname "$0")/.."
+script/check-format.sh
+golangci-lint run --timeout=5m
+CGO_ENABLED=0 go build ./...
+go test -race -coverprofile=cover.out ./...
+go tool cover -func=cover.out | grep total
+# The goldens cover the bootstrap-downloadable fixtures too, so regeneration needs them. Like the
+# fixture tests, it is skipped when they are absent, unless VIDEOMETA_REQUIRE_LOCAL_FIXTURES=1.
+missing=""
+for f in dji_inspire3_car_4k120_rec709.mov dji_ronin4d_4k_prores4444_25fps.mov; do
+  [ -f "testdata/$f" ] || missing="$missing $f"
+done
+if [ -n "$missing" ] && [ "${VIDEOMETA_REQUIRE_LOCAL_FIXTURES:-}" != 1 ]; then
+  echo "skipping golden regeneration: missing$missing (script/check-local-fixtures.sh restores them)"
+else
+  go generate ./gen
+  git diff --exit-code -- 'testdata/*.exiftool.json' 'testdata/*.exiftool.ordered.json'
+fi
+script/process-check

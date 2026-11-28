@@ -16,7 +16,7 @@ The rules are:
 Run the bootstrap script to download every fixture that currently has a verified official direct-download URL:
 
 ```bash
-./scripts/bootstrap-fixtures.sh
+./script/bootstrap-fixtures.sh
 ```
 
 The script is intentionally full-service, but it downloads smaller fixtures first so commonly used validation assets come back quickly instead of blocking on multi-hundred-megabyte DJI samples.
@@ -30,7 +30,7 @@ Today that means:
 If you need the full validated corpus in a checkout, use:
 
 ```bash
-./scripts/check-local-fixtures.sh
+./script/check-local-fixtures.sh
 ```
 
 That script verifies the committed validated fixtures, bootstraps the downloadable fixtures, and hard-fails if the required release corpus is still incomplete.
@@ -48,6 +48,8 @@ That script verifies the committed validated fixtures, bootstraps the downloadab
 
 ## Remaining Fixture Gaps
 
+Tracked in [#41](https://github.com/tonimelisma/videometa/issues/41) (Canon / Panasonic) and [#42](https://github.com/tonimelisma/videometa/issues/42) (64-bit box sizes).
+
 | Local filename | Why we need it | Acquisition mode | Current source |
 |---|---|---|---|
 | `testdata/panasonic_pro_camera.mov` | Panasonic/LUMIX professional camera fixture | Manual only | [LUMIX Cinema](https://shop.panasonic.com/pages/lumix-cinema), [GH5 Video Gallery](https://www.panasonic.com/global/consumer/lumix-index/gh/gh5_video.html), [GH5S Video Gallery](https://www.panasonic.com/global/consumer/lumix-index/gh/gh5s_video.html) |
@@ -60,20 +62,20 @@ That script verifies the committed validated fixtures, bootstraps the downloadab
 
 - Local path: `testdata/gopro_action.mp4`
 - Public page: [GoPro share page](https://gopro.com/v/8GodrO3G8bNK4)
-- Status: the share was removed in 2026-11 (GoPro media API returns HTTP 404), so this fixture is no longer in `scripts/fixture_bootstrap.tsv`. Existing local copies still validate; a replacement source is tracked as TASK-BL-04.
+- Status: the share was removed in 2026-11 (GoPro media API returns HTTP 404), so this fixture is no longer in `script/fixture_bootstrap.tsv`. Existing local copies still validate; a replacement source is tracked in [#40](https://github.com/tonimelisma/videometa/issues/40).
 - Former bootstrap behavior: the script parses the public share page URL, calls GoPro's public media APIs with the same `Accept` headers used by the site, and resolves a fresh signed `source` download URL on demand.
 
 ### DJI Inspire 3
 
 - Local path: `testdata/dji_inspire3_car_4k120_rec709.mov`
 - Official page: [DJI Inspire 3 Samples](https://www.dji.com/inspire-3/samples)
-- Verified direct asset URL: embedded in `scripts/fixture_bootstrap.tsv`
+- Verified direct asset URL: embedded in `script/fixture_bootstrap.tsv`
 
 ### DJI Ronin 4D
 
 - Local path: `testdata/dji_ronin4d_4k_prores4444_25fps.mov`
 - Official page: [DJI Ronin 4D Samples](https://www.dji.com/ronin-4d/samples)
-- Verified direct asset URL: embedded in `scripts/fixture_bootstrap.tsv`
+- Verified direct asset URL: embedded in `script/fixture_bootstrap.tsv`
 
 ## Manual-Only Fixtures
 
@@ -115,13 +117,13 @@ Recommended acquisition:
 
 5. Add or update the corresponding golden test. Use conditional skips only for bootstrap-downloadable fixtures.
 
-For release CI, also make sure the fixture participates in `scripts/check-local-fixtures.sh` so hosted verification restores or enforces it instead of skipping it.
+For CI, also make sure the fixture participates in `script/check-local-fixtures.sh` so verification restores or enforces it instead of skipping it.
 
 ## Extending the Bootstrap Script
 
 When you find a new official direct-download URL:
 
-1. Add a row to `scripts/fixture_bootstrap.tsv`.
+1. Add a row to `script/fixture_bootstrap.tsv`.
 2. Add the local target path to `.gitignore`.
 3. Keep the target filename stable and descriptive.
 4. Prefer original camera files, not re-encodes or social exports.

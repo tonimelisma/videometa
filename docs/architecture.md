@@ -43,9 +43,9 @@ Embedded image metadata payloads are intentionally not part of this pipeline. `v
 | ARCH-FILE-12 | `value.go` | Numeric tag-value coercion used by convenience APIs and golden comparisons | REQ-API-13, REQ-NF-04 |
 | ARCH-FILE-13 | `gen/main.go` | Golden file generator (grouped JSON + ordered occurrence goldens) | REQ-NF-04 |
 | ARCH-FILE-14 | `testdata/` | Test video files + grouped and ordered exiftool goldens | REQ-TEST-* |
-| ARCH-FILE-15 | `.github/workflows/ci.yml` | Hosted CI with bootstrap restoration of validated downloadable fixtures | REQ-NF-10, REQ-NF-11 |
-| ARCH-FILE-16 | `.github/workflows/release.yml` | Release workflow that verifies `main`, tags the commit, and publishes the GitHub Release | REQ-NF-12 |
-| ARCH-FILE-17 | `VERSION`, `docs/releases/`, `scripts/check-*.sh`, `scripts/configure-branch-protection.sh` | Release metadata, reusable guard scripts, and branch-protection automation | REQ-NF-10..13 |
+| ARCH-FILE-15 | `.github/workflows/ci.yml` | CI: `verify` (runs `script/verify` with the restored fixture corpus), `process` (traceability and PR description), and the single required `CI gate` | REQ-NF-10, REQ-NF-11 |
+| ARCH-FILE-16 | `.github/workflows/release.yml` | Release workflow: runs when CI passes on a push to `main`, tags that commit with the next patch of the `VERSION` series, and publishes the GitHub Release | REQ-NF-12 |
+| ARCH-FILE-17 | `VERSION`, `docs/releases/`, `script/verify`, `script/check-format.sh`, `script/process-check`, `script/pr-check`, `script/stage` | Release series, optional release notes, the one verify command, and the process checks | REQ-NF-10..13 |
 
 ---
 
@@ -143,10 +143,10 @@ ISOBMFF parsing is always big-endian. Vendor sub-decoders parse their own payloa
 | ARCH-TEST-02 | Public validation compares videometa output against committed real-file grouped JSON goldens and duplicate-preserving ordered occurrence goldens | REQ-NF-04, REQ-VENDOR-04 |
 | ARCH-TEST-03 | Benchmarks and latency guards cover representative streaming-sensitive paths | REQ-NF-02, REQ-NF-03 |
 | ARCH-TEST-04 | Fuzz and malformed-input tests cover parser safety and robustness | REQ-NF-05, REQ-NF-06 |
-| ARCH-TEST-05 | Hosted CI restores bootstrap-downloadable fixtures, reruns `go generate ./gen`, diffs grouped and ordered goldens, and blocks merges on format/lint/build/test/release-guard failures | REQ-NF-10 |
-| ARCH-TEST-06 | `scripts/check-local-fixtures.sh` verifies committed validated fixtures, restores public bootstrap fixtures into the current checkout, and supports hard-fail release mode via `VIDEOMETA_REQUIRE_LOCAL_FIXTURES=1` | REQ-NF-11 |
+| ARCH-TEST-05 | CI restores bootstrap-downloadable fixtures and runs `script/verify` (format, lint, CGO-free build, race tests with coverage, `go generate ./gen` with a diff of the grouped and ordered goldens, `script/process-check`); `CI gate` blocks the merge when any job failed | REQ-NF-10 |
+| ARCH-TEST-06 | `script/check-local-fixtures.sh` verifies committed validated fixtures, restores public bootstrap fixtures into the current checkout, and supports hard-fail release mode via `VIDEOMETA_REQUIRE_LOCAL_FIXTURES=1` | REQ-NF-11 |
 
-The validated real-fixture corpus is split between committed fixtures (`IMG_5179.MOV`, `google.mp4`, `sony_a6700.mp4`) and bootstrap-downloadable fixtures (`gopro_action.mp4`, `dji_inspire3_car_4k120_rec709.mov`, `dji_ronin4d_4k_prores4444_25fps.mov`). Hosted CI restores the downloadable subset before running the hard gate. `gopro_action.mp4` lost its public download source in 2026-11; it is listed as a sourceless fixture (`sourcelessBootstrapFixtures` in `testhelpers_test.go`, `sourceless_fixtures` in `scripts/check-local-fixtures.sh`, `sourcelessFixtureFiles` in `gen/main.go`), which skips instead of failing when absent, so hosted CI no longer validates GoPro against a real file until TASK-BL-04 restores a source.
+The validated real-fixture corpus is split between committed fixtures (`IMG_5179.MOV`, `google.mp4`, `sony_a6700.mp4`) and bootstrap-downloadable fixtures (`gopro_action.mp4`, `dji_inspire3_car_4k120_rec709.mov`, `dji_ronin4d_4k_prores4444_25fps.mov`). Hosted CI restores the downloadable subset before running the hard gate. `gopro_action.mp4` lost its public download source in 2026-11; it is listed as a sourceless fixture (`sourcelessBootstrapFixtures` in `testhelpers_test.go`, `sourceless_fixtures` in `script/check-local-fixtures.sh`, `sourcelessFixtureFiles` in `gen/main.go`), which skips instead of failing when absent, so CI no longer validates GoPro against a real file until a source is restored ([#40](https://github.com/tonimelisma/videometa/issues/40)).
 
 ---
 
@@ -154,8 +154,8 @@ The validated real-fixture corpus is split between committed fixtures (`IMG_5179
 
 | ID | Design element | Traces to |
 |----|----------------|-----------|
-| ARCH-REL-01 | `VERSION` is the single release-version source of truth, `docs/releases/<VERSION>.md` is the reviewed release body, and `release.yml` tags/publishes only after hosted verification restores the validated fixture corpus and succeeds on the merge commit | REQ-NF-12 |
-| ARCH-REL-02 | `main` branch protection requires `release-guard` and `hosted-verify` plus conversation resolution before merge; `scripts/configure-branch-protection.sh` makes that policy reproducible | REQ-NF-13 |
+| ARCH-REL-01 | `VERSION` holds the release series (`MAJOR.MINOR`). When CI passes on a push to `main`, `release.yml` (a `workflow_run` of `CI`, ignoring PR and scheduled runs) tags that commit `vMAJOR.MINOR.(latest patch + 1)` and publishes the release, with `docs/releases/<tag>.md` as the body when that file exists at the commit and GitHub's generated notes otherwise. It does not re-run verification: CI on that exact commit already did. A commit that already has a release tag is never released twice. ([ADR 0014](adr/0014-release-every-green-main-commit.md)) | REQ-NF-12 |
+| ARCH-REL-02 | A repository ruleset on the default branch requires a pull request, squash merges only, and the single `CI gate` check (from GitHub Actions); force-push, deletion and bypass are blocked | REQ-NF-13 |
 
 ---
 

@@ -90,7 +90,7 @@ func requireBootstrappedFixture(t interface {
 	}
 
 	if os.Getenv(requireLocalFixturesEnv) == "1" {
-		t.Fatalf("%s not available; run scripts/check-local-fixtures.sh to restore the bootstrap-downloadable validated fixtures", mediaPath)
+		t.Fatalf("%s not available; run script/check-local-fixtures.sh to restore the bootstrap-downloadable validated fixtures", mediaPath)
 	}
 
 	t.Skip(fmt.Sprintf("%s not available; bootstrap-downloadable fixture validation is optional unless %s=1", mediaPath, requireLocalFixturesEnv))
