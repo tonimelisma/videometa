@@ -30,7 +30,7 @@ Synthetic files prove the parser handles what we imagined, not what cameras writ
 
 ## Decision
 
-Only real-fixture evidence validates a support claim, enforced by `requirements_traceability_test.go`. CI restores the bootstrap fixtures and requires them; a fixture whose source disappeared is listed as sourceless and skips.
+Only real-fixture evidence validates a support claim, enforced by `requirements_traceability_test.go`. CI restores the bootstrap fixtures and requires them; small redistributable fixtures are committed so no claim depends on a third-party link.
 
 ## Consequences
 

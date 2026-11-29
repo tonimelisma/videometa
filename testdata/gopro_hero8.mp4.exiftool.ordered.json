@@ -1,5 +1,5 @@
 {
-  "sourceFile": "../testdata/gopro_action.mp4",
+  "sourceFile": "../testdata/gopro_hero8.mp4",
   "groups": [
     {
       "name": "QuickTime",
@@ -18,11 +18,11 @@
         },
         {
           "tag": "MediaDataSize",
-          "value": "69767680"
+          "value": "4357872"
         },
         {
           "tag": "MediaDataOffset",
-          "value": "36"
+          "value": "28"
         },
         {
           "tag": "MovieHeaderVersion",
@@ -30,19 +30,19 @@
         },
         {
           "tag": "CreateDate",
-          "value": "2023:08:30 07:30:32"
+          "value": "2019:11:18 15:41:25"
         },
         {
           "tag": "ModifyDate",
-          "value": "2023:08:30 07:30:32"
+          "value": "2019:11:18 15:41:25"
         },
         {
           "tag": "TimeScale",
-          "value": "30000"
+          "value": "90000"
         },
         {
           "tag": "Duration",
-          "value": "13.0463666666667"
+          "value": "12.6506666666667"
         },
         {
           "tag": "PreferredRate",
@@ -82,55 +82,43 @@
         },
         {
           "tag": "NextTrackID",
-          "value": "5"
+          "value": "6"
         },
         {
           "tag": "FirmwareVersion",
-          "value": "H23.01.01.09.25"
+          "value": "HD8.01.01.20.00"
         },
         {
           "tag": "LensSerialNumber",
-          "value": "LSU3052802402141"
+          "value": "C3343224520348"
         },
         {
           "tag": "SerialNumberHash",
-          "value": "679f8612520d190b8125ede808eb7c0c"
+          "value": "93e6ef831a2a051a4dd746f5eb9f7790"
         },
         {
           "tag": "MediaUID",
-          "value": "679f8612520d190b8125ede808eb7c0c00000000000000000000000000000000"
+          "value": "93e6ef831a2a051a4dd746f5eb9f779007e3b48f00010a592c45000000000000"
         },
         {
           "tag": "DeviceName",
           "value": "Global Settings"
         },
         {
-          "tag": "MetadataVersion",
-          "value": "8 2 2"
-        },
-        {
           "tag": "FirmwareVersion",
-          "value": "H23.01.01.09.25"
+          "value": "HD8.01.01.20.00"
         },
         {
           "tag": "CameraSerialNumber",
-          "value": "C3501324543674"
+          "value": "C3331324501403"
         },
         {
           "tag": "Model",
-          "value": "HERO12 Black"
+          "value": "HERO8 Black"
         },
         {
           "tag": "MediaUniqueID",
-          "value": "310812519 186191186 3907855745 209513224 2177294583 3846046870 3622986906 1923001778"
-        },
-        {
-          "tag": "ChapterNumber",
-          "value": "1"
-        },
-        {
-          "tag": "HDRVideo",
-          "value": "Y"
+          "value": "2213537427 436546074 4115060557 2423758827 0 0 0 0"
         },
         {
           "tag": "AutoRotation",
@@ -158,11 +146,11 @@
         },
         {
           "tag": "Sharpness",
-          "value": "LOW"
+          "value": "HIGH"
         },
         {
           "tag": "ColorMode",
-          "value": "NATURAL"
+          "value": "GOPRO"
         },
         {
           "tag": "ExposureType",
@@ -182,11 +170,19 @@
         },
         {
           "tag": "Rate",
-          "value": ""
+          "value": "1_1SEC"
+        },
+        {
+          "tag": "FieldOfView",
+          "value": "W"
         },
         {
           "tag": "SensorReadoutTime",
-          "value": "26"
+          "value": "7.9200005531311"
+        },
+        {
+          "tag": "DiagonalFieldOfView",
+          "value": "123.15576171875"
         },
         {
           "tag": "ElectronicStabilizationOn",
@@ -197,152 +193,16 @@
           "value": "HS EIS"
         },
         {
-          "tag": "HorizonControl",
-          "value": "Off"
-        },
-        {
           "tag": "AutoProtune",
           "value": "N"
-        },
-        {
-          "tag": "AudioProtuneOption",
-          "value": "OFF"
         },
         {
           "tag": "AudioSetting",
           "value": "AUTO"
         },
         {
-          "tag": "AudioBlueTooth",
-          "value": "N"
-        },
-        {
           "tag": "LensProjection",
           "value": "GPRO"
-        },
-        {
-          "tag": "CreationDate",
-          "value": "2023:08:30 13:00:31"
-        },
-        {
-          "tag": "ScheduleCaptureTime",
-          "value": "0"
-        },
-        {
-          "tag": "ScheduleCapture",
-          "value": "N"
-        },
-        {
-          "tag": "CaptureDelayTimer",
-          "value": "0"
-        },
-        {
-          "tag": "DurationSetting",
-          "value": "NO_LIMIT"
-        },
-        {
-          "tag": "VideoFrameSize",
-          "value": "3840 3360"
-        },
-        {
-          "tag": "VideoFrameRate",
-          "value": "30000 1001"
-        },
-        {
-          "tag": "HindsightSettings",
-          "value": "OFF"
-        },
-        {
-          "tag": "BitrateSetting",
-          "value": "STANDARD"
-        },
-        {
-          "tag": "MediaMode",
-          "value": "STEREO"
-        },
-        {
-          "tag": "SpeedRampSetting",
-          "value": ""
-        },
-        {
-          "tag": "TimeZone",
-          "value": "330"
-        },
-        {
-          "tag": "DigitalZoomAmount",
-          "value": "1.39999997615814"
-        },
-        {
-          "tag": "ControlLevel",
-          "value": "Pro"
-        },
-        {
-          "tag": "PowerProfile",
-          "value": "PERFORMANCE"
-        },
-        {
-          "tag": "OrientationDataPresent",
-          "value": "Y"
-        },
-        {
-          "tag": "ClassificationDataPresent",
-          "value": "Y"
-        },
-        {
-          "tag": "ProtuneISOMode",
-          "value": "MANUAL"
-        },
-        {
-          "tag": "DeviceName",
-          "value": "Large FOV"
-        },
-        {
-          "tag": "AutoBoostScore",
-          "value": "0"
-        },
-        {
-          "tag": "DiagonalFieldOfView",
-          "value": "145.414855957031"
-        },
-        {
-          "tag": "FieldOfView",
-          "value": "W"
-        },
-        {
-          "tag": "MappingXMode",
-          "value": "x1"
-        },
-        {
-          "tag": "MappingXCoefficients",
-          "value": "1"
-        },
-        {
-          "tag": "MappingYMode",
-          "value": "y1"
-        },
-        {
-          "tag": "MappingYCoefficients",
-          "value": "1"
-        },
-        {
-          "tag": "PolynomialPower",
-          "value": "r0.r1.r2.r3.r4.r5.r6"
-        },
-        {
-          "tag": "PolynomialCoefficients",
-          "value": "0 2.11120247840881 0.14325800538063 -1.03014612197876 0.640983164310455 -2.23835855991776e-13 1.09335724339261e-13"
-        },
-        {
-          "tag": "ZoomScaleNormalization",
-          "value": "0.652929663658142"
-        },
-        {
-          "tag": "AspectRatioUnwarped",
-          "value": "1.14285719394684"
-        },
-        {
-          "tag": "AspectRatioWarped",
-          "value": "1.14285719394684"
         },
         {
           "tag": "DeviceName",
@@ -354,11 +214,11 @@
         },
         {
           "tag": "TrackCreateDate",
-          "value": "2023:08:30 07:30:32"
+          "value": "2019:11:18 15:41:25"
         },
         {
           "tag": "TrackModifyDate",
-          "value": "2023:08:30 07:30:32"
+          "value": "2019:11:18 15:41:25"
         },
         {
           "tag": "TrackID",
@@ -366,7 +226,7 @@
         },
         {
           "tag": "TrackDuration",
-          "value": "13.0463666666667"
+          "value": "12.6459666666667"
         },
         {
           "tag": "TrackLayer",
@@ -382,11 +242,11 @@
         },
         {
           "tag": "ImageWidth",
-          "value": "3840"
+          "value": "848"
         },
         {
           "tag": "ImageHeight",
-          "value": "3360"
+          "value": "480"
         },
         {
           "tag": "TimecodeTrack",
@@ -398,19 +258,19 @@
         },
         {
           "tag": "MediaCreateDate",
-          "value": "2023:08:30 07:30:32"
+          "value": "2019:11:18 15:41:25"
         },
         {
           "tag": "MediaModifyDate",
-          "value": "2023:08:30 07:30:32"
+          "value": "2019:11:18 15:41:25"
         },
         {
           "tag": "MediaTimeScale",
-          "value": "30000"
+          "value": "90000"
         },
         {
           "tag": "MediaDuration",
-          "value": "13.0463666666667"
+          "value": "12.6459666666667"
         },
         {
           "tag": "HandlerClass",
@@ -422,7 +282,7 @@
         },
         {
           "tag": "HandlerDescription",
-          "value": "GoPro H.265"
+          "value": "GoPro AVC"
         },
         {
           "tag": "GraphicsMode",
@@ -434,15 +294,15 @@
         },
         {
           "tag": "CompressorID",
-          "value": "hvc1"
+          "value": "avc1"
         },
         {
           "tag": "SourceImageWidth",
-          "value": "3840"
+          "value": "848"
         },
         {
           "tag": "SourceImageHeight",
-          "value": "3360"
+          "value": "480"
         },
         {
           "tag": "XResolution",
@@ -454,11 +314,31 @@
         },
         {
           "tag": "CompressorName",
-          "value": "GoPro H.265 encoder"
+          "value": "GoPro AVC encoder"
         },
         {
           "tag": "BitDepth",
           "value": "24"
+        },
+        {
+          "tag": "ColorProfiles",
+          "value": "nclx"
+        },
+        {
+          "tag": "ColorPrimaries",
+          "value": "1"
+        },
+        {
+          "tag": "TransferCharacteristics",
+          "value": "1"
+        },
+        {
+          "tag": "MatrixCoefficients",
+          "value": "1"
+        },
+        {
+          "tag": "VideoFullRangeFlag",
+          "value": "0"
         },
         {
           "tag": "VideoFrameRate",
@@ -470,11 +350,11 @@
         },
         {
           "tag": "TrackCreateDate",
-          "value": "2023:08:30 07:30:32"
+          "value": "2019:11:18 15:41:25"
         },
         {
           "tag": "TrackModifyDate",
-          "value": "2023:08:30 07:30:32"
+          "value": "2019:11:18 15:41:25"
         },
         {
           "tag": "TrackID",
@@ -482,7 +362,7 @@
         },
         {
           "tag": "TrackDuration",
-          "value": "12.992"
+          "value": "12.6506666666667"
         },
         {
           "tag": "TrackLayer",
@@ -506,11 +386,11 @@
         },
         {
           "tag": "MediaCreateDate",
-          "value": "2023:08:30 07:30:32"
+          "value": "2019:11:18 15:41:25"
         },
         {
           "tag": "MediaModifyDate",
-          "value": "2023:08:30 07:30:32"
+          "value": "2019:11:18 15:41:25"
         },
         {
           "tag": "MediaTimeScale",
@@ -518,11 +398,7 @@
         },
         {
           "tag": "MediaDuration",
-          "value": "12.992"
-        },
-        {
-          "tag": "MediaLanguageCode",
-          "value": "32767"
+          "value": "12.6506666666667"
         },
         {
           "tag": "HandlerClass",
@@ -562,11 +438,11 @@
         },
         {
           "tag": "TrackCreateDate",
-          "value": "2023:08:30 07:30:32"
+          "value": "2019:11:18 15:41:25"
         },
         {
           "tag": "TrackModifyDate",
-          "value": "2023:08:30 07:30:32"
+          "value": "2019:11:18 15:41:25"
         },
         {
           "tag": "TrackID",
@@ -574,7 +450,7 @@
         },
         {
           "tag": "TrackDuration",
-          "value": "13.0463666666667"
+          "value": "12.6459666666667"
         },
         {
           "tag": "TrackLayer",
@@ -589,24 +465,32 @@
           "value": "1 0 0 0 1 0 0 0 1"
         },
         {
+          "tag": "ImageWidth",
+          "value": "848"
+        },
+        {
+          "tag": "ImageHeight",
+          "value": "16"
+        },
+        {
           "tag": "MediaHeaderVersion",
           "value": "0"
         },
         {
           "tag": "MediaCreateDate",
-          "value": "2023:08:30 07:30:32"
+          "value": "2019:11:18 15:41:25"
         },
         {
           "tag": "MediaModifyDate",
-          "value": "2023:08:30 07:30:32"
+          "value": "2019:11:18 15:41:25"
         },
         {
           "tag": "MediaTimeScale",
-          "value": "30000"
+          "value": "90000"
         },
         {
           "tag": "MediaDuration",
-          "value": "13.0463666666667"
+          "value": "12.6459666666667"
         },
         {
           "tag": "HandlerClass",
@@ -678,11 +562,11 @@
         },
         {
           "tag": "TrackCreateDate",
-          "value": "2023:08:30 07:30:32"
+          "value": "2019:11:18 15:41:25"
         },
         {
           "tag": "TrackModifyDate",
-          "value": "2023:08:30 07:30:32"
+          "value": "2019:11:18 15:41:25"
         },
         {
           "tag": "TrackID",
@@ -690,7 +574,7 @@
         },
         {
           "tag": "TrackDuration",
-          "value": "13.046"
+          "value": "12.679"
         },
         {
           "tag": "TrackLayer",
@@ -710,11 +594,11 @@
         },
         {
           "tag": "MediaCreateDate",
-          "value": "2023:08:30 07:30:32"
+          "value": "2019:11:18 15:41:25"
         },
         {
           "tag": "MediaModifyDate",
-          "value": "2023:08:30 07:30:32"
+          "value": "2019:11:18 15:41:25"
         },
         {
           "tag": "MediaTimeScale",
@@ -722,7 +606,7 @@
         },
         {
           "tag": "MediaDuration",
-          "value": "13.046"
+          "value": "12.679"
         },
         {
           "tag": "HandlerClass",
@@ -759,6 +643,94 @@
         {
           "tag": "MetaFormat",
           "value": "gpmd"
+        },
+        {
+          "tag": "TrackHeaderVersion",
+          "value": "0"
+        },
+        {
+          "tag": "TrackCreateDate",
+          "value": "2019:11:18 15:41:25"
+        },
+        {
+          "tag": "TrackModifyDate",
+          "value": "2019:11:18 15:41:25"
+        },
+        {
+          "tag": "TrackID",
+          "value": "5"
+        },
+        {
+          "tag": "TrackDuration",
+          "value": "12.6459666666667"
+        },
+        {
+          "tag": "TrackLayer",
+          "value": "0"
+        },
+        {
+          "tag": "TrackVolume",
+          "value": "0"
+        },
+        {
+          "tag": "MatrixStructure",
+          "value": "1 0 0 0 1 0 0 0 1"
+        },
+        {
+          "tag": "MediaHeaderVersion",
+          "value": "0"
+        },
+        {
+          "tag": "MediaCreateDate",
+          "value": "2019:11:18 15:41:25"
+        },
+        {
+          "tag": "MediaModifyDate",
+          "value": "2019:11:18 15:41:25"
+        },
+        {
+          "tag": "MediaTimeScale",
+          "value": "90000"
+        },
+        {
+          "tag": "MediaDuration",
+          "value": "12.6459666666667"
+        },
+        {
+          "tag": "HandlerClass",
+          "value": "mhlr"
+        },
+        {
+          "tag": "HandlerType",
+          "value": "meta"
+        },
+        {
+          "tag": "HandlerDescription",
+          "value": "GoPro SOS"
+        },
+        {
+          "tag": "GenMediaVersion",
+          "value": "0"
+        },
+        {
+          "tag": "GenFlags",
+          "value": "0 0 0"
+        },
+        {
+          "tag": "GenGraphicsMode",
+          "value": "0"
+        },
+        {
+          "tag": "GenOpColor",
+          "value": "0 0 0"
+        },
+        {
+          "tag": "GenBalance",
+          "value": "0"
+        },
+        {
+          "tag": "MetaFormat",
+          "value": "fdsc"
         }
       ]
     },
@@ -767,15 +739,15 @@
       "tags": [
         {
           "tag": "ImageSize",
-          "value": "3840 3360"
+          "value": "848 480"
         },
         {
           "tag": "Megapixels",
-          "value": "12.9024"
+          "value": "0.40704"
         },
         {
           "tag": "AvgBitrate",
-          "value": "42781370"
+          "value": "2755821"
         },
         {
           "tag": "Rotation",

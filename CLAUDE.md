@@ -92,11 +92,12 @@ tagged `vX.Y.Z`; exiftool is its correctness oracle. It is a companion to
   package-level mutable state, named constants instead of magic numbers, named fields in struct
   literals, unexported by default. Wrap errors as `fmt.Errorf("verb noun: %w", err)`, once per
   boundary; never swallow one — a handled partial failure goes to `Warnf`.
-- Fixtures: committed validated fixtures are `testdata/IMG_5179.MOV`, `testdata/google.mp4` and
-  `testdata/sony_a6700.mp4`. The large public DJI samples are gitignored and restored by
-  `script/check-local-fixtures.sh`; their tests skip when absent unless
-  `VIDEOMETA_REQUIRE_LOCAL_FIXTURES=1`, which CI sets. The GoPro clip lost its download source and
-  is sourceless: it always skips when absent. Acquisition rules are in `docs/fixture-acquisition.md`.
+- Fixtures: committed validated fixtures are `testdata/IMG_5179.MOV`, `testdata/google.mp4`,
+  `testdata/sony_a6700.mp4` and the GoPro samples `testdata/gopro_hero8.mp4` and
+  `testdata/gopro_max_heromode.mp4` (MIT, `testdata/gopro_LICENSE.txt`). The large public DJI
+  samples are gitignored and restored by `script/check-local-fixtures.sh`; their tests skip when
+  absent unless `VIDEOMETA_REQUIRE_LOCAL_FIXTURES=1`, which CI sets. Acquisition rules and every
+  fixture's source and license are in `docs/fixture-acquisition.md`.
 
 ## Commands
 

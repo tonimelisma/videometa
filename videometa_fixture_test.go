@@ -14,9 +14,10 @@ func TestCommittedGoogleFixtureAvailable(t *testing.T) {
 }
 
 // Validates: REQ-TEST-07
-func TestBootstrappedGoProFixtureAvailable(t *testing.T) {
+func TestCommittedGoProFixturesAvailable(t *testing.T) {
 	c := qt.New(t)
-	assertBootstrappedFixtureAvailable(c, bootstrappedGoProFixture)
+	assertFixtureAvailable(c, committedGoProHero8)
+	assertFixtureAvailable(c, committedGoProMax)
 }
 
 // Validates: REQ-TEST-08
@@ -63,25 +64,46 @@ func TestGoogleMP4ColorProfileTags(t *testing.T) {
 	c.Assert(fullRangeFlag.Value, qt.Equals, 0)
 }
 
-// Validates: REQ-QT-04, REQ-TEST-07
+// Validates: REQ-VENDOR-03, REQ-TEST-07
 func TestGoProMP4RepeatedVendorTags(t *testing.T) {
 	c := qt.New(t)
 
-	f := openBootstrappedFixture(t, bootstrappedGoProFixture)
+	f, err := os.Open(committedGoProMax)
+	c.Assert(err, qt.IsNil)
 	defer func() { _ = f.Close() }()
 
 	metadata, err := DecodeAll(Options{R: f, Sources: QUICKTIME | VENDOR})
 	c.Assert(err, qt.IsNil)
 
 	deviceNames := metadata.Tags.Vendor().FindInNamespace("GoPro/moov/udta/GPMF", "DeviceName")
-	c.Assert(deviceNames, qt.HasLen, 3)
-	c.Assert(deviceNames[0].Value, qt.Equals, "Global Settings")
-	c.Assert(deviceNames[1].Value, qt.Equals, "Large FOV")
-	c.Assert(deviceNames[2].Value, qt.Equals, "Highlights")
+	got := make([]any, 0, len(deviceNames))
+	for _, tag := range deviceNames {
+		got = append(got, tag.Value)
+	}
+	c.Assert(got, qt.DeepEquals, []any{
+		"Global Settings", "Geometry Calibrations", "Back Lens", "Front Lens", "Highlights",
+	})
 
-	videoFrameRates := metadata.Tags.Vendor().FindInNamespace("GoPro/moov/udta/GPMF", "VideoFrameRate")
-	c.Assert(videoFrameRates, qt.HasLen, 1)
-	c.Assert(videoFrameRates[0].Value, qt.Equals, "30000 1001")
+	models := metadata.Tags.Vendor().FindInNamespace("GoPro/moov/udta/GPMF", "Model")
+	c.Assert(models, qt.HasLen, 1)
+	c.Assert(models[0].Value, qt.Equals, "GoPro Max")
+}
+
+// Validates: REQ-API-13, REQ-TEST-07
+func TestGoProMaxLatLong(t *testing.T) {
+	c := qt.New(t)
+
+	f, err := os.Open(committedGoProMax)
+	c.Assert(err, qt.IsNil)
+	defer func() { _ = f.Close() }()
+
+	metadata, err := DecodeAll(Options{R: f, Sources: QUICKTIME | VENDOR})
+	c.Assert(err, qt.IsNil)
+
+	lat, lon, err := metadata.Tags.GetLatLong()
+	c.Assert(err, qt.IsNil)
+	c.Assert(lat, qt.Equals, 33.1268)
+	c.Assert(lon, qt.Equals, -117.3273)
 }
 
 func assertFixtureAvailable(c *qt.C, mediaPath string) {

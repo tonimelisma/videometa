@@ -20,7 +20,6 @@ so common validation assets are restored quickly.
 
 Supported manifest kinds:
   direct       Download directly from a verified asset URL.
-  gopro-share  Resolve a fresh signed GoPro asset URL from a public share page.
 EOF
 }
 
@@ -54,81 +53,12 @@ final_header_value() {
   ' "${header_file}"
 }
 
-resolve_gopro_share() {
-  local share_url="$1"
-  python3 - "${share_url}" <<'PY'
-import json
-import sys
-import urllib.parse
-import urllib.request
-
-share_url = sys.argv[1]
-collection_id = urllib.parse.urlparse(share_url).path.rstrip("/").split("/")[-1]
-if not collection_id:
-    raise SystemExit("could not extract GoPro collection id from share URL")
-
-media_headers = {
-    "Accept": "application/vnd.gopro.jk.media+json; version=2.0.0",
-    "Content-Type": "application/json",
-}
-
-def fetch_json(url, headers):
-    req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req) as resp:
-        return json.load(resp)
-
-items = fetch_json(
-    f"https://api.gopro.com/media/items/{collection_id}",
-    media_headers,
-)
-item_list = items.get("items") or []
-if not item_list:
-    raise SystemExit("GoPro share page returned no media items")
-
-medium = item_list[0].get("medium") or {}
-medium_id = medium.get("id")
-if not medium_id:
-    raise SystemExit("GoPro share item has no medium id")
-
-download = fetch_json(
-    f"https://api.gopro.com/media/{medium_id}/download",
-    media_headers,
-)
-embedded = download.get("_embedded") or {}
-variations = embedded.get("variations") or []
-selected_url = ""
-for label in ("source", "baked_source"):
-    for variation in variations:
-        if variation.get("available") and variation.get("label") == label:
-            selected_url = variation.get("url") or ""
-            break
-    if selected_url:
-        break
-
-if not selected_url:
-    files = embedded.get("files") or []
-    for file_entry in files:
-        if file_entry.get("available"):
-            selected_url = file_entry.get("url") or ""
-            if selected_url:
-                break
-
-if not selected_url:
-    raise SystemExit("GoPro download API returned no usable file URL")
-
-print(selected_url)
-PY
-}
-
 resolve_url() {
   local kind="$1"
   local locator="$2"
   case "${kind}" in
     direct)
       printf '%s\n' "${locator}"
-      ;;
-    gopro-share)
-      resolve_gopro_share "${locator}"
       ;;
     *)
       die "unsupported manifest kind: ${kind}"

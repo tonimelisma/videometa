@@ -364,11 +364,17 @@ func TestGoldenGoogleMP4(t *testing.T) {
 		[]string{"QuickTime", "Composite"})
 }
 
-// Validates: REQ-NF-04, REQ-VENDOR-04, REQ-TEST-07
-func TestGoldenGoProActionMP4(t *testing.T) {
-	requireBootstrappedFixture(t, bootstrappedGoProFixture)
+// Validates: REQ-NF-04, REQ-QT-07, REQ-VENDOR-04, REQ-TEST-07
+func TestGoldenGoProHero8MP4(t *testing.T) {
 	c := qt.New(t)
-	testGoldenExhaustive(c, bootstrappedGoProFixture, bootstrappedGoProFixture+".exiftool.json",
+	testGoldenExhaustive(c, committedGoProHero8, committedGoProHero8+".exiftool.json",
+		[]string{"QuickTime", "Composite"})
+}
+
+// Validates: REQ-NF-04, REQ-QT-06, REQ-VENDOR-04, REQ-TEST-07
+func TestGoldenGoProMaxMP4(t *testing.T) {
+	c := qt.New(t)
+	testGoldenExhaustive(c, committedGoProMax, committedGoProMax+".exiftool.json",
 		[]string{"QuickTime", "Composite"})
 }
 

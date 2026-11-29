@@ -580,7 +580,7 @@ func (d *videoDecoderMP4) decodeHdlr(hdlrStart int64, hdlrSize uint64, namespace
 	var description string
 	if nameLen > 0 && nameLen < 256 {
 		nameBytes := d.readBytes(int(nameLen))
-		description = sanitizeMetadataString(string(trimTrailingNulls(nameBytes)))
+		description = handlerDescription(nameBytes)
 	}
 
 	if d.opts.Sources.Has(QUICKTIME) {
@@ -1294,7 +1294,7 @@ func (d *videoDecoderMP4) decodeMetaHdlrReturn(hdlrStart int64, hdlrSize uint64,
 	var description string
 	if nameLen > 0 && nameLen < 256 {
 		nameBytes := d.readBytes(int(nameLen))
-		description = sanitizeMetadataString(string(trimTrailingNulls(nameBytes)))
+		description = handlerDescription(nameBytes)
 	}
 
 	if d.opts.Sources.Has(QUICKTIME) {

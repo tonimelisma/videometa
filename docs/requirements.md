@@ -191,9 +191,9 @@ The decisions behind these requirements are ADRs in [adr/](adr/); the old decisi
   synthetic `testdata/nonfaststart.mp4`. [real-fixture] [verified]
 - **REQ-TEST-06** The validated corpus shall include an Android MP4, the committed
   `testdata/google.mp4`. [real-fixture] [verified]
-- **REQ-TEST-07** Where a local copy of the GoPro HERO12 clip `testdata/gopro_action.mp4` exists,
-  the tests shall validate it; its public download source is gone, so CI skips it
-  ([#40](https://github.com/tonimelisma/videometa/issues/40)). [verified]
+- **REQ-TEST-07** The validated corpus shall include GoPro clips, the committed
+  `testdata/gopro_hero8.mp4` (HERO8 Black) and `testdata/gopro_max_heromode.mp4` (MAX).
+  [real-fixture] [verified]
 - **REQ-TEST-08** The validated corpus shall include a DJI drone MOV, the bootstrap-downloadable
   `testdata/dji_inspire3_car_4k120_rec709.mov`. [real-fixture] [verified]
 - **REQ-TEST-09** The validated corpus shall include professional-camera clips: the committed

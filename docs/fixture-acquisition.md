@@ -23,7 +23,6 @@ The script is intentionally full-service, but it downloads smaller fixtures firs
 
 Today that means:
 
-- `testdata/gopro_action.mp4`
 - `testdata/dji_inspire3_car_4k120_rec709.mov`
 - `testdata/dji_ronin4d_4k_prores4444_25fps.mov`
 
@@ -41,7 +40,8 @@ That script verifies the committed validated fixtures, bootstraps the downloadab
 |---|---|---|---|
 | `testdata/IMG_5179.MOV` | Apple / iPhone MOV fixture | Committed in repo | iPhone 15 Pro original recording |
 | `testdata/google.mp4` | Android phone clip with real smartphone metadata and GPS behavior | Committed in repo | Pixel 9 Pro original recording |
-| `testdata/gopro_action.mp4` | GoPro action-camera clip with real GoPro metadata | Source removed (2026-11); local copies only | [GoPro share page](https://gopro.com/v/8GodrO3G8bNK4) |
+| `testdata/gopro_hero8.mp4` | GoPro HERO8 Black clip with real GoPro `udta`/GPMF metadata | Committed in repo | [gopro/gpmf-parser `samples/hero8.mp4`](https://github.com/gopro/gpmf-parser/blob/40a3826be167b7683a1500d68ef8faad560e7148/samples/hero8.mp4), MIT (see [GoPro samples](#gopro-samples)) |
+| `testdata/gopro_max_heromode.mp4` | GoPro MAX (HERO mode) clip with repeated GPMF device entries and GPS | Committed in repo | [gopro/gpmf-parser `samples/max-heromode.mp4`](https://github.com/gopro/gpmf-parser/blob/40a3826be167b7683a1500d68ef8faad560e7148/samples/max-heromode.mp4), MIT (see [GoPro samples](#gopro-samples)) |
 | `testdata/dji_inspire3_car_4k120_rec709.mov` | DJI drone fixture | Scriptable now, downloaded locally | [DJI Inspire 3 Samples](https://www.dji.com/inspire-3/samples) |
 | `testdata/dji_ronin4d_4k_prores4444_25fps.mov` | Professional camera fixture beyond the existing Sony A6700 sample | Scriptable now, downloaded locally | [DJI Ronin 4D Samples](https://www.dji.com/ronin-4d/samples) |
 | `testdata/sony_a6700.mp4` | Sony professional-camera fixture | Committed in repo | Sony A6700 original recording |
@@ -56,14 +56,22 @@ Tracked in [#41](https://github.com/tonimelisma/videometa/issues/41) (Canon / Pa
 | `testdata/panasonic_pro_camera.mov` | Panasonic/LUMIX professional camera fixture | Manual only | [LUMIX Cinema](https://shop.panasonic.com/pages/lumix-cinema), [GH5 Video Gallery](https://www.panasonic.com/global/consumer/lumix-index/gh/gh5_video.html), [GH5S Video Gallery](https://www.panasonic.com/global/consumer/lumix-index/gh/gh5s_video.html) |
 | `testdata/canon_pro_camera.mov` | Canon professional camera fixture | Manual only | [Canon EOS C70](https://www.usa.canon.com/internet/portal/us/home/products/details/cameras/cinema-eos/eos-c70), [Canon EOS R5 C](https://www.usa.canon.com/internet/portal/us/home/products/details/cameras/cinema-eos/eos-r5-c) |
 
+## Committed Third-Party Fixtures
+
+### GoPro samples
+
+- Local paths: `testdata/gopro_hero8.mp4` (4,402,730 bytes, SHA-256
+  `0e068f543ebf59bccb4228e7b5950a4f681753d2bbbf1c838ae60336bc75c1bd`) and
+  `testdata/gopro_max_heromode.mp4` (3,680,760 bytes, SHA-256
+  `8e8fa98887f86119be1b886762b1080a92afb6cc146db719a238bdcba908277b`).
+- Source: GoPro's own [gpmf-parser](https://github.com/gopro/gpmf-parser) repository, `samples/` at
+  commit `40a3826be167b7683a1500d68ef8faad560e7148`, copied byte for byte.
+- License: that repository is dual-licensed Apache-2.0 or MIT; the files are redistributed under
+  MIT, whose notice is in `testdata/gopro_LICENSE.txt`.
+- They are committed rather than downloaded because they are small and redistributable, so CI
+  never depends on a third-party link again (the earlier HERO12 share-page fixture lost its source).
+
 ## Scriptable Fixtures
-
-### GoPro HERO12 shared clip
-
-- Local path: `testdata/gopro_action.mp4`
-- Public page: [GoPro share page](https://gopro.com/v/8GodrO3G8bNK4)
-- Status: the share was removed in 2026-11 (GoPro media API returns HTTP 404), so this fixture is no longer in `script/fixture_bootstrap.tsv`. Existing local copies still validate; a replacement source is tracked in [#40](https://github.com/tonimelisma/videometa/issues/40).
-- Former bootstrap behavior: the script parses the public share page URL, calls GoPro's public media APIs with the same `Accept` headers used by the site, and resolves a fresh signed `source` download URL on demand.
 
 ### DJI Inspire 3
 
