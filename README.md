@@ -127,14 +127,14 @@ Public support claims in this README are backed by real video fixtures only.
 
 | Family | Current claim |
 |--------|---------------|
-| QuickTime/container-native metadata on committed fixtures plus bootstrap-downloadable Canon and DJI real fixtures | Validated |
+| QuickTime/container-native metadata on committed fixtures plus bootstrap-downloadable Canon, DJI and Panasonic real fixtures | Validated |
 | Vendor container metadata on committed fixtures (`Pentax/moov/udta/TAGS`, Sony UUID/NRTM, GoPro `udta`/GPMF, Canon `moov/udta` strings) | Validated |
 | Additional video-native routes implemented in code but lacking real-fixture evidence | Not promoted to README-level claims until validated |
 | Embedded image metadata routes | Explicit non-goal |
 
 ## Status
 
-The latest version is the newest [GitHub Release](https://github.com/tonimelisma/videometa/releases). `videometa` currently implements the ISOBMFF box parser, QuickTime/container-native metadata, vendor metadata families (Pentax `TAGS`, Sony UUID-PROF, Sony USMT/MTDT, Sony NRTM, GoPro `udta`/GPMF, Canon `moov/udta` strings), Apple MOV metadata, Android `mdta` metadata, and codec/config extraction. Validation status is real-file-only: Apple, Google, Sony and GoPro fixtures are committed in the repo, while Canon and DJI fixtures are restored by the bootstrap workflow. Synthetic tests remain regression coverage only and do not justify support claims.
+The latest version is the newest [GitHub Release](https://github.com/tonimelisma/videometa/releases). `videometa` currently implements the ISOBMFF box parser, QuickTime/container-native metadata, vendor metadata families (Pentax `TAGS`, Sony UUID-PROF, Sony USMT/MTDT, Sony NRTM, GoPro `udta`/GPMF, Canon `moov/udta` strings), Apple MOV metadata, Android `mdta` metadata, and codec/config extraction. Validation status is real-file-only: Apple, Google, Sony and GoPro fixtures are committed in the repo, while Canon, DJI and Panasonic fixtures are restored by the bootstrap workflow. Synthetic tests remain regression coverage only and do not justify support claims.
 
 ## Release Policy
 

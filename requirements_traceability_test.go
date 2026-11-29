@@ -165,6 +165,7 @@ func bodyUsesRealFixture(body string) bool {
 		"bootstrappedCanon550DFixture",
 		"bootstrappedDJIInspireFixture",
 		"bootstrappedDJIRoninFixture",
+		"bootstrappedPanasonicFixture",
 		"requireBootstrappedFixture(",
 		"openBootstrappedFixture(",
 		"assertFixtureAvailable(",

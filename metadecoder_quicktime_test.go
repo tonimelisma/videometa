@@ -77,4 +77,22 @@ func TestMDTAKeyToTagName(t *testing.T) {
 	c.Assert(mdtaKeyToTagName("com.android.capture.fps"), qt.Equals, "AndroidCaptureFPS")
 	c.Assert(mdtaKeyToTagName("SpecialTypeID"), qt.Equals, "SpecialTypeID")
 	c.Assert(mdtaKeyToTagName("com.apple.quicktime.unknown.key"), qt.Equals, "")
+
+	// Other unknown keys get exiftool's generated Keys tag names.
+	c.Assert(mdtaKeyToTagName("com.panasonic.Semi-Pro.metadata.xml"), qt.Equals, "PanasonicSemi-ProMetadataXml")
+	c.Assert(mdtaKeyToTagName("com.android.version"), qt.Equals, "AndroidVersion")
+	c.Assert(mdtaKeyToTagName("vendor.some_key"), qt.Equals, "VendorSomeKey")
+	c.Assert(mdtaKeyToTagName("abcd/efgh"), qt.Equals, "Abcdefgh")
+	c.Assert(mdtaKeyToTagName("x"), qt.Equals, "Tag_X")
+	c.Assert(mdtaKeyToTagName("x/y"), qt.Equals, "")
+	c.Assert(mdtaKeyToTagName("a_b"), qt.Equals, "A_B")
+	c.Assert(mdtaKeyToTagName("A.b c"), qt.Equals, "ABC")
+}
+
+// Validates: REQ-QT-07
+func TestCleanQTStringKeepsLineBreaks(t *testing.T) {
+	c := qt.New(t)
+	// exiftool keeps the line structure of multi-line UTF-8 values such as
+	// Panasonic's clip XML; only NULs and other control characters go.
+	c.Assert(cleanQTString("<a>\n  <b>\r\n\t</b>\x00\x01</a>  "), qt.Equals, "<a>\n  <b>\r\n\t</b></a>  ")
 }

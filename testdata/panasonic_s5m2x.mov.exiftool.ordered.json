@@ -1,0 +1,751 @@
+{
+  "sourceFile": "../testdata/panasonic_s5m2x.mov",
+  "groups": [
+    {
+      "name": "QuickTime",
+      "tags": [
+        {
+          "tag": "MajorBrand",
+          "value": "qt"
+        },
+        {
+          "tag": "MinorVersion",
+          "value": "2011.7.0"
+        },
+        {
+          "tag": "CompatibleBrands",
+          "value": "qt  .pana"
+        },
+        {
+          "tag": "MovieHeaderVersion",
+          "value": "0"
+        },
+        {
+          "tag": "CreateDate",
+          "value": "2026:05:31 09:47:02"
+        },
+        {
+          "tag": "ModifyDate",
+          "value": "2026:05:31 09:47:02"
+        },
+        {
+          "tag": "TimeScale",
+          "value": "24000"
+        },
+        {
+          "tag": "Duration",
+          "value": "14.014"
+        },
+        {
+          "tag": "PreferredRate",
+          "value": "1"
+        },
+        {
+          "tag": "PreferredVolume",
+          "value": "1"
+        },
+        {
+          "tag": "MatrixStructure",
+          "value": "1 0 0 0 1 0 0 0 1"
+        },
+        {
+          "tag": "PreviewTime",
+          "value": "0"
+        },
+        {
+          "tag": "PreviewDuration",
+          "value": "0"
+        },
+        {
+          "tag": "PosterTime",
+          "value": "0"
+        },
+        {
+          "tag": "SelectionTime",
+          "value": "0"
+        },
+        {
+          "tag": "SelectionDuration",
+          "value": "0"
+        },
+        {
+          "tag": "CurrentTime",
+          "value": "0"
+        },
+        {
+          "tag": "NextTrackID",
+          "value": "7"
+        },
+        {
+          "tag": "TrackHeaderVersion",
+          "value": "0"
+        },
+        {
+          "tag": "TrackCreateDate",
+          "value": "2026:05:31 09:47:02"
+        },
+        {
+          "tag": "TrackModifyDate",
+          "value": "2026:05:31 09:47:02"
+        },
+        {
+          "tag": "TrackID",
+          "value": "1"
+        },
+        {
+          "tag": "TrackDuration",
+          "value": "14.014"
+        },
+        {
+          "tag": "TrackLayer",
+          "value": "0"
+        },
+        {
+          "tag": "TrackVolume",
+          "value": "0"
+        },
+        {
+          "tag": "MatrixStructure",
+          "value": "1 0 0 0 1 0 0 0 1"
+        },
+        {
+          "tag": "ImageWidth",
+          "value": "5952"
+        },
+        {
+          "tag": "ImageHeight",
+          "value": "3968"
+        },
+        {
+          "tag": "TimecodeTrack",
+          "value": "6"
+        },
+        {
+          "tag": "MediaHeaderVersion",
+          "value": "0"
+        },
+        {
+          "tag": "MediaCreateDate",
+          "value": "2026:05:31 09:47:02"
+        },
+        {
+          "tag": "MediaModifyDate",
+          "value": "2026:05:31 09:47:02"
+        },
+        {
+          "tag": "MediaTimeScale",
+          "value": "24000"
+        },
+        {
+          "tag": "MediaDuration",
+          "value": "14.014"
+        },
+        {
+          "tag": "MediaLanguageCode",
+          "value": "und"
+        },
+        {
+          "tag": "HandlerClass",
+          "value": "mhlr"
+        },
+        {
+          "tag": "HandlerType",
+          "value": "vide"
+        },
+        {
+          "tag": "GraphicsMode",
+          "value": "64"
+        },
+        {
+          "tag": "OpColor",
+          "value": "32768 32768 32768"
+        },
+        {
+          "tag": "HandlerClass",
+          "value": "dhlr"
+        },
+        {
+          "tag": "HandlerType",
+          "value": "alis"
+        },
+        {
+          "tag": "CompressorID",
+          "value": "hvc1"
+        },
+        {
+          "tag": "SourceImageWidth",
+          "value": "5952"
+        },
+        {
+          "tag": "SourceImageHeight",
+          "value": "3968"
+        },
+        {
+          "tag": "XResolution",
+          "value": "72"
+        },
+        {
+          "tag": "YResolution",
+          "value": "72"
+        },
+        {
+          "tag": "BitDepth",
+          "value": "24"
+        },
+        {
+          "tag": "VideoFrameRate",
+          "value": "23.976023976024"
+        },
+        {
+          "tag": "TrackHeaderVersion",
+          "value": "0"
+        },
+        {
+          "tag": "TrackCreateDate",
+          "value": "2026:05:31 09:47:02"
+        },
+        {
+          "tag": "TrackModifyDate",
+          "value": "2026:05:31 09:47:02"
+        },
+        {
+          "tag": "TrackID",
+          "value": "2"
+        },
+        {
+          "tag": "TrackDuration",
+          "value": "14.014"
+        },
+        {
+          "tag": "TrackLayer",
+          "value": "0"
+        },
+        {
+          "tag": "TrackVolume",
+          "value": "1"
+        },
+        {
+          "tag": "MatrixStructure",
+          "value": "1 0 0 0 1 0 0 0 1"
+        },
+        {
+          "tag": "TimecodeTrack",
+          "value": "6"
+        },
+        {
+          "tag": "MediaHeaderVersion",
+          "value": "0"
+        },
+        {
+          "tag": "MediaCreateDate",
+          "value": "2026:05:31 09:47:02"
+        },
+        {
+          "tag": "MediaModifyDate",
+          "value": "2026:05:31 09:47:02"
+        },
+        {
+          "tag": "MediaTimeScale",
+          "value": "48000"
+        },
+        {
+          "tag": "MediaDuration",
+          "value": "14.014"
+        },
+        {
+          "tag": "MediaLanguageCode",
+          "value": "und"
+        },
+        {
+          "tag": "HandlerClass",
+          "value": "mhlr"
+        },
+        {
+          "tag": "HandlerType",
+          "value": "soun"
+        },
+        {
+          "tag": "Balance",
+          "value": "0"
+        },
+        {
+          "tag": "HandlerClass",
+          "value": "dhlr"
+        },
+        {
+          "tag": "HandlerType",
+          "value": "alis"
+        },
+        {
+          "tag": "AudioFormat",
+          "value": "lpcm"
+        },
+        {
+          "tag": "AudioChannels",
+          "value": "3"
+        },
+        {
+          "tag": "AudioBitsPerSample",
+          "value": "16"
+        },
+        {
+          "tag": "AudioSampleRate",
+          "value": "1"
+        },
+        {
+          "tag": "TrackHeaderVersion",
+          "value": "0"
+        },
+        {
+          "tag": "TrackCreateDate",
+          "value": "2026:05:31 09:47:02"
+        },
+        {
+          "tag": "TrackModifyDate",
+          "value": "2026:05:31 09:47:02"
+        },
+        {
+          "tag": "TrackID",
+          "value": "3"
+        },
+        {
+          "tag": "TrackDuration",
+          "value": "14.014"
+        },
+        {
+          "tag": "TrackLayer",
+          "value": "0"
+        },
+        {
+          "tag": "TrackVolume",
+          "value": "1"
+        },
+        {
+          "tag": "MatrixStructure",
+          "value": "1 0 0 0 1 0 0 0 1"
+        },
+        {
+          "tag": "TimecodeTrack",
+          "value": "6"
+        },
+        {
+          "tag": "MediaHeaderVersion",
+          "value": "0"
+        },
+        {
+          "tag": "MediaCreateDate",
+          "value": "2026:05:31 09:47:02"
+        },
+        {
+          "tag": "MediaModifyDate",
+          "value": "2026:05:31 09:47:02"
+        },
+        {
+          "tag": "MediaTimeScale",
+          "value": "48000"
+        },
+        {
+          "tag": "MediaDuration",
+          "value": "14.014"
+        },
+        {
+          "tag": "MediaLanguageCode",
+          "value": "und"
+        },
+        {
+          "tag": "HandlerClass",
+          "value": "mhlr"
+        },
+        {
+          "tag": "HandlerType",
+          "value": "soun"
+        },
+        {
+          "tag": "Balance",
+          "value": "0"
+        },
+        {
+          "tag": "HandlerClass",
+          "value": "dhlr"
+        },
+        {
+          "tag": "HandlerType",
+          "value": "alis"
+        },
+        {
+          "tag": "AudioFormat",
+          "value": "lpcm"
+        },
+        {
+          "tag": "AudioChannels",
+          "value": "3"
+        },
+        {
+          "tag": "AudioBitsPerSample",
+          "value": "16"
+        },
+        {
+          "tag": "AudioSampleRate",
+          "value": "1"
+        },
+        {
+          "tag": "TrackHeaderVersion",
+          "value": "0"
+        },
+        {
+          "tag": "TrackCreateDate",
+          "value": "2026:05:31 09:47:02"
+        },
+        {
+          "tag": "TrackModifyDate",
+          "value": "2026:05:31 09:47:02"
+        },
+        {
+          "tag": "TrackID",
+          "value": "4"
+        },
+        {
+          "tag": "TrackDuration",
+          "value": "14.014"
+        },
+        {
+          "tag": "TrackLayer",
+          "value": "0"
+        },
+        {
+          "tag": "TrackVolume",
+          "value": "1"
+        },
+        {
+          "tag": "MatrixStructure",
+          "value": "1 0 0 0 1 0 0 0 1"
+        },
+        {
+          "tag": "TimecodeTrack",
+          "value": "6"
+        },
+        {
+          "tag": "MediaHeaderVersion",
+          "value": "0"
+        },
+        {
+          "tag": "MediaCreateDate",
+          "value": "2026:05:31 09:47:02"
+        },
+        {
+          "tag": "MediaModifyDate",
+          "value": "2026:05:31 09:47:02"
+        },
+        {
+          "tag": "MediaTimeScale",
+          "value": "48000"
+        },
+        {
+          "tag": "MediaDuration",
+          "value": "14.014"
+        },
+        {
+          "tag": "MediaLanguageCode",
+          "value": "und"
+        },
+        {
+          "tag": "HandlerClass",
+          "value": "mhlr"
+        },
+        {
+          "tag": "HandlerType",
+          "value": "soun"
+        },
+        {
+          "tag": "Balance",
+          "value": "0"
+        },
+        {
+          "tag": "HandlerClass",
+          "value": "dhlr"
+        },
+        {
+          "tag": "HandlerType",
+          "value": "alis"
+        },
+        {
+          "tag": "AudioFormat",
+          "value": "lpcm"
+        },
+        {
+          "tag": "AudioChannels",
+          "value": "3"
+        },
+        {
+          "tag": "AudioBitsPerSample",
+          "value": "16"
+        },
+        {
+          "tag": "AudioSampleRate",
+          "value": "1"
+        },
+        {
+          "tag": "TrackHeaderVersion",
+          "value": "0"
+        },
+        {
+          "tag": "TrackCreateDate",
+          "value": "2026:05:31 09:47:02"
+        },
+        {
+          "tag": "TrackModifyDate",
+          "value": "2026:05:31 09:47:02"
+        },
+        {
+          "tag": "TrackID",
+          "value": "5"
+        },
+        {
+          "tag": "TrackDuration",
+          "value": "14.014"
+        },
+        {
+          "tag": "TrackLayer",
+          "value": "0"
+        },
+        {
+          "tag": "TrackVolume",
+          "value": "1"
+        },
+        {
+          "tag": "MatrixStructure",
+          "value": "1 0 0 0 1 0 0 0 1"
+        },
+        {
+          "tag": "TimecodeTrack",
+          "value": "6"
+        },
+        {
+          "tag": "MediaHeaderVersion",
+          "value": "0"
+        },
+        {
+          "tag": "MediaCreateDate",
+          "value": "2026:05:31 09:47:02"
+        },
+        {
+          "tag": "MediaModifyDate",
+          "value": "2026:05:31 09:47:02"
+        },
+        {
+          "tag": "MediaTimeScale",
+          "value": "48000"
+        },
+        {
+          "tag": "MediaDuration",
+          "value": "14.014"
+        },
+        {
+          "tag": "MediaLanguageCode",
+          "value": "und"
+        },
+        {
+          "tag": "HandlerClass",
+          "value": "mhlr"
+        },
+        {
+          "tag": "HandlerType",
+          "value": "soun"
+        },
+        {
+          "tag": "Balance",
+          "value": "0"
+        },
+        {
+          "tag": "HandlerClass",
+          "value": "dhlr"
+        },
+        {
+          "tag": "HandlerType",
+          "value": "alis"
+        },
+        {
+          "tag": "AudioFormat",
+          "value": "lpcm"
+        },
+        {
+          "tag": "AudioChannels",
+          "value": "3"
+        },
+        {
+          "tag": "AudioBitsPerSample",
+          "value": "16"
+        },
+        {
+          "tag": "AudioSampleRate",
+          "value": "1"
+        },
+        {
+          "tag": "TrackHeaderVersion",
+          "value": "0"
+        },
+        {
+          "tag": "TrackCreateDate",
+          "value": "2026:05:31 09:47:02"
+        },
+        {
+          "tag": "TrackModifyDate",
+          "value": "2026:05:31 09:47:02"
+        },
+        {
+          "tag": "TrackID",
+          "value": "6"
+        },
+        {
+          "tag": "TrackDuration",
+          "value": "14.014"
+        },
+        {
+          "tag": "TrackLayer",
+          "value": "0"
+        },
+        {
+          "tag": "TrackVolume",
+          "value": "0"
+        },
+        {
+          "tag": "MatrixStructure",
+          "value": "1 0 0 0 1 0 0 0 1"
+        },
+        {
+          "tag": "MediaHeaderVersion",
+          "value": "0"
+        },
+        {
+          "tag": "MediaCreateDate",
+          "value": "2026:05:31 09:47:02"
+        },
+        {
+          "tag": "MediaModifyDate",
+          "value": "2026:05:31 09:47:02"
+        },
+        {
+          "tag": "MediaTimeScale",
+          "value": "24000"
+        },
+        {
+          "tag": "MediaDuration",
+          "value": "14.014"
+        },
+        {
+          "tag": "MediaLanguageCode",
+          "value": "und"
+        },
+        {
+          "tag": "HandlerClass",
+          "value": "mhlr"
+        },
+        {
+          "tag": "HandlerType",
+          "value": "tmcd"
+        },
+        {
+          "tag": "GenMediaVersion",
+          "value": "0"
+        },
+        {
+          "tag": "GenFlags",
+          "value": "0 0 0"
+        },
+        {
+          "tag": "GenGraphicsMode",
+          "value": "64"
+        },
+        {
+          "tag": "GenOpColor",
+          "value": "32768 32768 32768"
+        },
+        {
+          "tag": "GenBalance",
+          "value": "0"
+        },
+        {
+          "tag": "TextFont",
+          "value": "0"
+        },
+        {
+          "tag": "TextFace",
+          "value": "0"
+        },
+        {
+          "tag": "TextSize",
+          "value": "12"
+        },
+        {
+          "tag": "TextColor",
+          "value": "0 0 0"
+        },
+        {
+          "tag": "BackgroundColor",
+          "value": "0 0 0"
+        },
+        {
+          "tag": "FontName",
+          "value": ""
+        },
+        {
+          "tag": "HandlerClass",
+          "value": "dhlr"
+        },
+        {
+          "tag": "HandlerType",
+          "value": "alis"
+        },
+        {
+          "tag": "OtherFormat",
+          "value": "tmcd"
+        },
+        {
+          "tag": "PlaybackFrameRate",
+          "value": "23.97602398"
+        },
+        {
+          "tag": "HandlerType",
+          "value": "mdta"
+        },
+        {
+          "tag": "PanasonicSemi-ProMetadataXml-jpn-JP",
+          "value": "\u003c?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\" ?\u003e.\u003cClipMain xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"urn:schemas-Professional-Plug-in:Semi-Pro:ClipMetadata:v1.0\"\u003e.  \u003cClipContent\u003e.    \u003cGlobalClipID\u003e060A2B340101010501010D21130000003F9DC13A0B0000044859146119640079\u003c/GlobalClipID\u003e.    \u003cDuration\u003e336\u003c/Duration\u003e.    \u003cEditUnit\u003e1001/24000\u003c/EditUnit\u003e.    \u003cEssenceList\u003e.      \u003cVideo\u003e.        \u003cCodec BitRate=\"200\"\u003eH265_420_LongGOP\u003c/Codec\u003e.        \u003cActiveLine\u003e3968\u003c/ActiveLine\u003e.        \u003cActivePixel\u003e5952\u003c/ActivePixel\u003e.        \u003cBitDepth\u003e10\u003c/BitDepth\u003e.        \u003cFrameRate\u003e23.98p\u003c/FrameRate\u003e.        \u003cTimecodeType\u003eNonDrop\u003c/TimecodeType\u003e.        \u003cStartTimecode\u003e17:24:23:07\u003c/StartTimecode\u003e.      \u003c/Video\u003e.      \u003cAudio\u003e.        \u003cChannel\u003e4\u003c/Channel\u003e.        \u003cSamplingRate\u003e48000\u003c/SamplingRate\u003e.        \u003cBitsPerSample\u003e24\u003c/BitsPerSample\u003e.      \u003c/Audio\u003e.    \u003c/EssenceList\u003e.    \u003cClipMetadata\u003e.      \u003cRating\u003e0\u003c/Rating\u003e.      \u003cAccess\u003e.        \u003cCreationDate\u003e2026-05-31T18:47:02+09:00\u003c/CreationDate\u003e.        \u003cLastUpdateDate\u003e2026-05-31T18:47:02+09:00\u003c/LastUpdateDate\u003e.      \u003c/Access\u003e.      \u003cDevice\u003e.        \u003cManufacturer\u003ePanasonic\u003c/Manufacturer\u003e.        \u003cModelName\u003eDC-S5M2X\u003c/ModelName\u003e.      \u003c/Device\u003e.      \u003cShoot\u003e.        \u003cStartDate\u003e2026-05-31T18:47:02+09:00\u003c/StartDate\u003e.      \u003c/Shoot\u003e.    \u003c/ClipMetadata\u003e.  \u003c/ClipContent\u003e.  \u003cUserArea\u003e.    \u003cAcquisitionMetadata xmlns=\"urn:schemas-Professional-Plug-in:P2:CameraMetadata:v1.2\"\u003e.      \u003cCameraUnitMetadata\u003e.        \u003cISOSensitivity\u003e640\u003c/ISOSensitivity\u003e.        \u003cWhiteBalanceColorTemperature\u003e5600K\u003c/WhiteBalanceColorTemperature\u003e.        \u003cGamma\u003e.          \u003cCaptureGamma\u003eV-Log\u003c/CaptureGamma\u003e.        \u003c/Gamma\u003e.        \u003cGamut\u003e.          \u003cCaptureGamut\u003eV-Gamut\u003c/CaptureGamut\u003e.        \u003c/Gamut\u003e.      \u003c/CameraUnitMetadata\u003e.    \u003c/AcquisitionMetadata\u003e.  \u003c/UserArea\u003e.\u003c/ClipMain\u003e."
+        },
+        {
+          "tag": "MediaDataSize",
+          "value": "345056848"
+        },
+        {
+          "tag": "MediaDataOffset",
+          "value": "2490880"
+        },
+        {
+          "tag": "PanasonicSemi-ProMetadataXml",
+          "value": "\u003c?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\" ?\u003e.\u003cClipMain xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"urn:schemas-Professional-Plug-in:Semi-Pro:ClipMetadata:v1.0\"\u003e.  \u003cClipContent\u003e.    \u003cGlobalClipID\u003e060A2B340101010501010D21130000003F9DC13A0B0000044859146119640079\u003c/GlobalClipID\u003e.    \u003cDuration\u003e336\u003c/Duration\u003e.    \u003cEditUnit\u003e1001/24000\u003c/EditUnit\u003e.    \u003cEssenceList\u003e.      \u003cVideo\u003e.        \u003cCodec BitRate=\"200\"\u003eH265_420_LongGOP\u003c/Codec\u003e.        \u003cActiveLine\u003e3968\u003c/ActiveLine\u003e.        \u003cActivePixel\u003e5952\u003c/ActivePixel\u003e.        \u003cBitDepth\u003e10\u003c/BitDepth\u003e.        \u003cFrameRate\u003e23.98p\u003c/FrameRate\u003e.        \u003cTimecodeType\u003eNonDrop\u003c/TimecodeType\u003e.        \u003cStartTimecode\u003e17:24:23:07\u003c/StartTimecode\u003e.      \u003c/Video\u003e.      \u003cAudio\u003e.        \u003cChannel\u003e4\u003c/Channel\u003e.        \u003cSamplingRate\u003e48000\u003c/SamplingRate\u003e.        \u003cBitsPerSample\u003e24\u003c/BitsPerSample\u003e.      \u003c/Audio\u003e.    \u003c/EssenceList\u003e.    \u003cClipMetadata\u003e.      \u003cRating\u003e0\u003c/Rating\u003e.      \u003cAccess\u003e.        \u003cCreationDate\u003e2026-05-31T18:47:02+09:00\u003c/CreationDate\u003e.        \u003cLastUpdateDate\u003e2026-05-31T18:47:02+09:00\u003c/LastUpdateDate\u003e.      \u003c/Access\u003e.      \u003cDevice\u003e.        \u003cManufacturer\u003ePanasonic\u003c/Manufacturer\u003e.        \u003cModelName\u003eDC-S5M2X\u003c/ModelName\u003e.      \u003c/Device\u003e.      \u003cShoot\u003e.        \u003cStartDate\u003e2026-05-31T18:47:02+09:00\u003c/StartDate\u003e.      \u003c/Shoot\u003e.    \u003c/ClipMetadata\u003e.  \u003c/ClipContent\u003e.  \u003cUserArea\u003e.    \u003cAcquisitionMetadata xmlns=\"urn:schemas-Professional-Plug-in:P2:CameraMetadata:v1.2\"\u003e.      \u003cCameraUnitMetadata\u003e.        \u003cISOSensitivity\u003e640\u003c/ISOSensitivity\u003e.        \u003cWhiteBalanceColorTemperature\u003e5600K\u003c/WhiteBalanceColorTemperature\u003e.        \u003cGamma\u003e.          \u003cCaptureGamma\u003eV-Log\u003c/CaptureGamma\u003e.        \u003c/Gamma\u003e.        \u003cGamut\u003e.          \u003cCaptureGamut\u003eV-Gamut\u003c/CaptureGamut\u003e.        \u003c/Gamut\u003e.      \u003c/CameraUnitMetadata\u003e.    \u003c/AcquisitionMetadata\u003e.  \u003c/UserArea\u003e.\u003c/ClipMain\u003e."
+        }
+      ]
+    },
+    {
+      "name": "Composite",
+      "tags": [
+        {
+          "tag": "ImageSize",
+          "value": "5952 3968"
+        },
+        {
+          "tag": "Megapixels",
+          "value": "23.617536"
+        },
+        {
+          "tag": "AvgBitrate",
+          "value": "196978363"
+        },
+        {
+          "tag": "Rotation",
+          "value": "0"
+        }
+      ]
+    }
+  ]
+}

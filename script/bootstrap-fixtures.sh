@@ -40,9 +40,10 @@ file_size() {
 final_header_value() {
   local header_file="$1"
   local header_name="$2"
-  awk -v key="${header_name}" '
-    BEGIN { IGNORECASE = 1 }
-    $0 ~ ("^" key ":") {
+  # Header names are case-insensitive; compare lowercased lines because only gawk has IGNORECASE
+  # (macOS awk and Ubuntu's mawk silently ignore it).
+  awk -v key="$(printf '%s' "${header_name}" | tr '[:upper:]' '[:lower:]')" '
+    tolower($0) ~ ("^" key ":") {
       value = $0
     }
     END {

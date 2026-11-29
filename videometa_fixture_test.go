@@ -26,6 +26,12 @@ func TestBootstrappedCanon550DFixtureAvailable(t *testing.T) {
 	assertBootstrappedFixtureAvailable(c, bootstrappedCanon550DFixture)
 }
 
+// Validates: REQ-TEST-12
+func TestBootstrappedPanasonicFixtureAvailable(t *testing.T) {
+	c := qt.New(t)
+	assertBootstrappedFixtureAvailable(c, bootstrappedPanasonicFixture)
+}
+
 // Validates: REQ-TEST-08
 func TestBootstrappedDJIInspire3FixtureAvailable(t *testing.T) {
 	c := qt.New(t)

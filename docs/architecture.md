@@ -42,7 +42,7 @@ Embedded image metadata payloads are intentionally not part of this pipeline. `v
 | ARCH-FILE-10 | `gps.go` | ISO6709 parsing, vendor GPS parsing, and exiftool-format normalization | REQ-QT-06, REQ-API-13 |
 | ARCH-FILE-11 | `text.go` | Shared text sanitization and null-padding trimming for metadata payloads | REQ-QT-03, REQ-VENDOR-01 |
 | ARCH-FILE-12 | `value.go` | Numeric tag-value coercion used by convenience APIs and golden comparisons | REQ-API-13, REQ-NF-04 |
-| ARCH-FILE-13 | `gen/main.go` | Golden file generator (grouped JSON + ordered occurrence goldens) | REQ-NF-04 |
+| ARCH-FILE-13 | `gen/main.go` | Golden file generator (grouped JSON + ordered occurrence goldens); exiftool runs with `IgnoreGroups` for embedded image metadata (EXIF, IPTC, XMP, PrintIM, Panasonic `PANA` maker notes) so neither those tags nor Composite tags derived from them reach the goldens | REQ-NF-04 |
 | ARCH-FILE-14 | `testdata/` | Test video files + grouped and ordered exiftool goldens | REQ-TEST-* |
 | ARCH-FILE-15 | `.github/workflows/ci.yml` | CI: `verify` (runs `script/verify` with the restored fixture corpus), `process` (traceability and PR description), and the single required `CI gate` | REQ-NF-10, REQ-NF-11 |
 | ARCH-FILE-16 | `.github/workflows/release.yml` | Release workflow: runs when CI passes on a push to `main`, tags that commit with the next patch of the `VERSION` series, and publishes the GitHub Release | REQ-NF-12 |
@@ -148,7 +148,7 @@ ISOBMFF parsing is always big-endian. Vendor sub-decoders parse their own payloa
 | ARCH-TEST-05 | CI restores bootstrap-downloadable fixtures and runs `script/verify` (format, lint, CGO-free build, race tests with coverage, `go generate ./gen` with a diff of the grouped and ordered goldens, `script/process-check`); `CI gate` blocks the merge when any job failed | REQ-NF-10 |
 | ARCH-TEST-06 | `script/check-local-fixtures.sh` verifies committed validated fixtures, restores public bootstrap fixtures into the current checkout, and supports hard-fail release mode via `VIDEOMETA_REQUIRE_LOCAL_FIXTURES=1` | REQ-NF-11 |
 
-The validated real-fixture corpus is split between committed fixtures (`IMG_5179.MOV`, `google.mp4`, `sony_a6700.mp4`, `gopro_hero8.mp4`, `gopro_max_heromode.mp4`) and bootstrap-downloadable fixtures (`canon_eos_550d.mov`, `dji_inspire3_car_4k120_rec709.mov`, `dji_ronin4d_4k_prores4444_25fps.mov`). Hosted CI restores the downloadable subset before running the hard gate, so every validated fixture is checked in CI.
+The validated real-fixture corpus is split between committed fixtures (`IMG_5179.MOV`, `google.mp4`, `sony_a6700.mp4`, `gopro_hero8.mp4`, `gopro_max_heromode.mp4`) and bootstrap-downloadable fixtures (`canon_eos_550d.mov`, `dji_inspire3_car_4k120_rec709.mov`, `dji_ronin4d_4k_prores4444_25fps.mov`, `panasonic_s5m2x.mov`). Hosted CI restores the downloadable subset before running the hard gate, so every validated fixture is checked in CI.
 
 ---
 

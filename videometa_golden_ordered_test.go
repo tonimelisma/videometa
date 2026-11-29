@@ -170,5 +170,23 @@ func orderedGoldenValueMatches(got any, want any) bool {
 		return true
 	}
 
+	// The text output also prints each control character (a line break in a
+	// multi-line value, say) as '.', which -json keeps; the grouped layer
+	// checks the exact characters.
+	if strings.TrimRight(exiftoolTextControlChars(gotString), " ") == strings.TrimRight(wantString, " ") {
+		return true
+	}
+
 	return false
+}
+
+// exiftoolTextControlChars replaces control characters with '.', as
+// exiftool's text output does.
+func exiftoolTextControlChars(s string) string {
+	return strings.Map(func(r rune) rune {
+		if r < 0x20 || r == 0x7f {
+			return '.'
+		}
+		return r
+	}, s)
 }

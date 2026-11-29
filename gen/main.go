@@ -16,6 +16,14 @@ import (
 	"strings"
 )
 
+// ignoredImageMetadataGroups makes exiftool skip embedded image metadata, a
+// non-goal (ADR 0013): EXIF, IPTC and XMP payloads, the PrintIM block inside
+// them, and Panasonic's PANA user-data box, a maker-note directory reported
+// under the family-1 group "Panasonic". Ignoring them while reading, rather
+// than deleting groups afterwards, also keeps exiftool from deriving
+// Composite tags from them.
+const ignoredImageMetadataGroups = "IgnoreGroups=EXIF,IPTC,XMP,PrintIM,1Panasonic"
+
 const (
 	testdataDir       = "../testdata"
 	legacyPentaxGroup = "Maker" + "Notes"
@@ -55,6 +63,7 @@ var goldenFixtureFiles = []string{
 	"gopro_max_heromode.mp4",
 	"minimal.mp4",
 	"nonfaststart.mp4",
+	"panasonic_s5m2x.mov",
 	"sony_a6700.mp4",
 	"with_audio.mp4",
 	"with_gps.mp4",
@@ -77,7 +86,7 @@ func generateGoldenFiles() error {
 		goldenPath := filepath.Join(testdataDir, name+".exiftool.json")
 		orderedGoldenPath := filepath.Join(testdataDir, name+".exiftool.ordered.json")
 
-		cmd := exec.Command("exiftool", "-n", "-json", "-g", "--File:all", "--ExifTool:all", videoPath)
+		cmd := exec.Command("exiftool", "-n", "-json", "-g", "--File:all", "--ExifTool:all", "-api", ignoredImageMetadataGroups, videoPath)
 		output, err := cmd.Output()
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "exiftool %s: %v\n", name, err)
@@ -110,10 +119,7 @@ func generateGoldenFiles() error {
 }
 
 func normalizeGoldenJSON(raw []byte) ([]byte, error) {
-	if !bytes.Contains(raw, []byte(`"`+legacyPentaxGroup+`"`)) &&
-		!bytes.Contains(raw, []byte(`"EXIF"`)) &&
-		!bytes.Contains(raw, []byte(`"IPTC"`)) &&
-		!bytes.Contains(raw, []byte(`"XMP"`)) {
+	if !bytes.Contains(raw, []byte(`"`+legacyPentaxGroup+`"`)) {
 		return raw, nil
 	}
 
@@ -124,9 +130,6 @@ func normalizeGoldenJSON(raw []byte) ([]byte, error) {
 
 	for _, result := range results {
 		migratePentaxGroup(result)
-		delete(result, "EXIF")
-		delete(result, "IPTC")
-		delete(result, "XMP")
 	}
 
 	normalized, err := json.MarshalIndent(results, "", "  ")
@@ -160,7 +163,7 @@ func migratePentaxGroup(result map[string]any) {
 }
 
 func generateOrderedGolden(videoPath string) ([]byte, error) {
-	cmd := exec.Command("exiftool", "-a", "-n", "-G0", "-S", "-sep", orderedValueSep, "--File:all", "--ExifTool:all", videoPath)
+	cmd := exec.Command("exiftool", "-a", "-n", "-G0", "-S", "-sep", orderedValueSep, "--File:all", "--ExifTool:all", "-api", ignoredImageMetadataGroups, videoPath)
 	output, err := cmd.Output()
 	if err != nil {
 		return nil, fmt.Errorf("run exiftool ordered output: %w", err)

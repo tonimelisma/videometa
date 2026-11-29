@@ -17,6 +17,7 @@ bootstrap_fixtures=(
   "canon_eos_550d.mov"
   "dji_inspire3_car_4k120_rec709.mov"
   "dji_ronin4d_4k_prores4444_25fps.mov"
+  "panasonic_s5m2x.mov"
 )
 
 missing=()

@@ -53,6 +53,7 @@ jobs:
             testdata/canon_eos_550d.mov
             testdata/dji_inspire3_car_4k120_rec709.mov
             testdata/dji_ronin4d_4k_prores4444_25fps.mov
+            testdata/panasonic_s5m2x.mov
           key: ${{ runner.os }}-bootstrap-fixtures-${{ hashFiles('script/fixture_bootstrap.tsv') }}
 
       - name: Restore validated fixture corpus

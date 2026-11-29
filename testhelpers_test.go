@@ -21,6 +21,7 @@ const (
 	bootstrappedCanon550DFixture  = "testdata/canon_eos_550d.mov"
 	bootstrappedDJIInspireFixture = "testdata/dji_inspire3_car_4k120_rec709.mov"
 	bootstrappedDJIRoninFixture   = "testdata/dji_ronin4d_4k_prores4444_25fps.mov"
+	bootstrappedPanasonicFixture  = "testdata/panasonic_s5m2x.mov"
 )
 
 // readerSeekerFromBytes creates an io.ReadSeeker from a byte slice.

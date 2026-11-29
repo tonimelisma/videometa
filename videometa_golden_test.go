@@ -402,6 +402,14 @@ func TestGoldenDJIRonin4DMOV(t *testing.T) {
 		[]string{"QuickTime", "Composite"})
 }
 
+// Validates: REQ-NF-04, REQ-QT-03, REQ-QT-04, REQ-CFG-04, REQ-TEST-12
+func TestGoldenPanasonicS5M2XMOV(t *testing.T) {
+	requireBootstrappedFixture(t, bootstrappedPanasonicFixture)
+	c := qt.New(t)
+	testGoldenExhaustive(c, bootstrappedPanasonicFixture, bootstrappedPanasonicFixture+".exiftool.json",
+		[]string{"QuickTime", "Composite"})
+}
+
 // --- Non-golden tests that use golden files ---
 
 // Validates: REQ-API-13

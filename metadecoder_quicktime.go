@@ -244,7 +244,8 @@ func readBEIntN(b []byte) int64 {
 	return v
 }
 
-// cleanQTString removes nulls and control characters but preserves spaces.
+// cleanQTString removes nulls and control characters but preserves spaces,
+// tabs and line breaks, as exiftool does.
 func cleanQTString(s string) string {
 	var b strings.Builder
 	b.Grow(len(s))
@@ -252,7 +253,7 @@ func cleanQTString(s string) string {
 		if r == 0 {
 			continue
 		}
-		if r >= 32 || r == '\t' {
+		if r >= 32 || r == '\t' || r == '\n' || r == '\r' {
 			b.WriteRune(r)
 		}
 	}

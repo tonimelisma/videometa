@@ -205,3 +205,5 @@ The decisions behind these requirements are ADRs in [adr/](adr/); the old decisi
   [verified]
 - **REQ-TEST-11** The validated corpus shall include a Canon camera MOV, the
   bootstrap-downloadable `testdata/canon_eos_550d.mov` (EOS 550D). [real-fixture] [verified]
+- **REQ-TEST-12** The validated corpus shall include a Panasonic LUMIX camera MOV, the
+  bootstrap-downloadable `testdata/panasonic_s5m2x.mov` (DC-S5M2X). [real-fixture] [verified]

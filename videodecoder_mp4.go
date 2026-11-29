@@ -1027,8 +1027,17 @@ func (d *videoDecoderMP4) decodeColrBytes(data []byte) {
 	}
 }
 
+// QuickTime sound description versions and the bytes each adds after the V0
+// fields.
+const (
+	soundDescriptionV1      = 1
+	soundDescriptionV2      = 2
+	soundDescriptionV1Extra = 16
+	soundDescriptionV2Extra = 36
+)
+
 // decodeAudioSampleEntry parses the audio sample entry fields (ISO 14496-12 §12.2.3).
-// Handles QuickTime V0 and V1 audio sample entries.
+// Handles QuickTime V0, V1 and V2 audio sample entries.
 // Emits AudioChannels, AudioBitsPerSample, and AudioSampleRate.
 func (d *videoDecoderMP4) decodeAudioSampleEntry(entryStart int64, entrySize uint32) {
 	restore := d.withQuickTimeNamespace(d.trackNamespace("moov/trak/mdia/minf/stbl/stsd/audio"))
@@ -1048,12 +1057,14 @@ func (d *videoDecoderMP4) decodeAudioSampleEntry(entryStart int64, entrySize uin
 	sampleRateFixed := d.read4()
 	sampleRate := int(sampleRateFixed >> 16)
 
-	// V1 has 4 extra uint32 fields after the standard ones.
-	if version == 1 {
-		_ = d.read4() // samplesPerPacket
-		_ = d.read4() // bytesPerPacket
-		_ = d.read4() // bytesPerFrame
-		_ = d.read4() // bytesPerSample
+	// V1 adds four uint32 packet fields; V2 replaces them with 36 bytes (struct
+	// size, float64 sample rate, channel count, bit depth, format flags and
+	// packet sizes). exiftool reports only the V0 fields, so both are skipped.
+	switch version {
+	case soundDescriptionV1:
+		d.skip(soundDescriptionV1Extra)
+	case soundDescriptionV2:
+		d.skip(soundDescriptionV2Extra)
 	}
 
 	if d.opts.Sources.Has(QUICKTIME) {
@@ -1068,6 +1079,15 @@ func (d *videoDecoderMP4) decodeAudioSampleEntry(entryStart int64, entrySize uin
 		subStart := d.pos()
 		subSize, subType, isEOF := d.readBoxHeader()
 		if isEOF || subSize < 8 {
+			break
+		}
+		if room := uint64(entryEnd - subStart); subSize > room {
+			// Following the size would seek past the rest of the file and end
+			// decoding without a trace; stop at the entry instead.
+			if d.opts.Warnf != nil {
+				d.opts.Warnf("skip rest of audio sample entry: %s box size %d overruns the entry by %d bytes",
+					subType.String(), subSize, subSize-room)
+			}
 			break
 		}
 		switch subType.String() {
@@ -1429,7 +1449,92 @@ func mdtaKeyToTagName(key string) string {
 	if tagName, ok := mdtaTagNames[key]; ok {
 		return tagName
 	}
-	return key
+	return generatedKeysTagName(strings.TrimPrefix(key, "com."))
+}
+
+// generatedKeysTagName names an unknown metadata key exactly as exiftool's
+// ProcessKeys does: only "reasonable" keys (word characters, '-', '.' and
+// spaces, or any run of four word characters) get a name, built by
+// capitalizing the first letter and each letter after '.' or ' ', dropping
+// other characters, and joining "a_B" into "aB".
+func generatedKeysTagName(key string) string {
+	if !reasonableKeysID(key) {
+		return ""
+	}
+	var kept []byte
+	for i := 0; i < len(key); i++ {
+		if ch := key[i]; isASCIIWordByte(ch) || ch == '-' || ch == '.' || ch == ' ' {
+			kept = append(kept, ch)
+		}
+	}
+	if len(kept) > 0 {
+		kept[0] = asciiUpper(kept[0])
+	}
+
+	var name []byte
+	for i := 0; i < len(kept); i++ {
+		if kept[i] != '.' && kept[i] != ' ' {
+			name = append(name, kept[i])
+			continue
+		}
+		for i+1 < len(kept) && (kept[i+1] == '.' || kept[i+1] == ' ') {
+			i++
+		}
+		if i+1 < len(kept) {
+			i++
+			name = append(name, asciiUpper(kept[i]))
+		}
+	}
+	for i := 0; i+1 < len(name); i++ {
+		if name[i] == '_' && name[i+1] >= 'a' && name[i+1] <= 'z' {
+			name[i+1] = asciiUpper(name[i+1])
+		}
+	}
+	joined := make([]byte, 0, len(name))
+	for i := 0; i < len(name); i++ {
+		if name[i] == '_' && i > 0 && name[i-1] >= 'a' && name[i-1] <= 'z' &&
+			i+1 < len(name) && name[i+1] >= 'A' && name[i+1] <= 'Z' {
+			continue
+		}
+		joined = append(joined, name[i])
+	}
+	if len(joined) < 2 {
+		return "Tag_" + string(joined)
+	}
+	return string(joined)
+}
+
+// reasonableKeysID reports whether exiftool would name a key: it is made only
+// of word characters, '-', '.' and spaces, or it contains four word
+// characters in a row.
+func reasonableKeysID(key string) bool {
+	plain, run := true, 0
+	for i := 0; i < len(key); i++ {
+		ch := key[i]
+		if isASCIIWordByte(ch) {
+			run++
+			if run >= 4 {
+				return true
+			}
+			continue
+		}
+		run = 0
+		if ch != '-' && ch != '.' && ch != ' ' {
+			plain = false
+		}
+	}
+	return plain && key != ""
+}
+
+func isASCIIWordByte(ch byte) bool {
+	return ch == '_' || ch >= '0' && ch <= '9' || ch >= 'a' && ch <= 'z' || ch >= 'A' && ch <= 'Z'
+}
+
+func asciiUpper(ch byte) byte {
+	if ch >= 'a' && ch <= 'z' {
+		return ch - 'a' + 'A'
+	}
+	return ch
 }
 
 // decodeUUID handles UUID extended-type boxes for supported vendor metadata
@@ -1892,7 +1997,6 @@ func (d *videoDecoderMP4) decodeTcmi(payloadLen int) {
 	d.emitQuickTimeTag("TextSize", int(textSize))
 	d.emitQuickTimeTag("TextColor", fmt.Sprintf("%d %d %d", textR, textG, textB))
 	d.emitQuickTimeTag("BackgroundColor", fmt.Sprintf("%d %d %d", bgR, bgG, bgB))
-	if fontName != "" {
-		d.emitQuickTimeTag("FontName", fontName)
-	}
+	// exiftool reports a zero-length font name as an empty FontName.
+	d.emitQuickTimeTag("FontName", fontName)
 }

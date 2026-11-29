@@ -83,10 +83,12 @@ func FuzzDecodeAllMP4(f *testing.F) {
 }
 
 // syntheticFuzzSeeds covers decoder paths that no committed fixture reaches:
-// Canon user data strings with a zero terminator, and an audio channel layout.
+// Canon user data strings with a zero terminator, an audio channel layout, and
+// a QuickTime V2 sound description.
 func syntheticFuzzSeeds() [][]byte {
 	udta := buildBox("udta", append(buildBox("CNMN", []byte("Canon EOS 550D\x00\x00")), 0, 0, 0, 0))
 	canon := append(buildFTYPBox(), buildBox("moov", append(buildMinimalMvhdPayload(1000, 5000), udta...))...)
-	stereo := buildSoundTrackWithChannelLayout([]byte{0, 0, 0, 0, 0x00, 0x65, 0x00, 0x02, 0, 0, 0, 0, 0, 0, 0, 0})
-	return [][]byte{canon, stereo}
+	stereo := buildSoundTrackWithChannelLayout(stereoChannelLayout)
+	v2 := buildMovie(buildSoundTrack(2, buildBox("chan", stereoChannelLayout)), buildSoundTrack(0))
+	return [][]byte{canon, stereo, v2}
 }
