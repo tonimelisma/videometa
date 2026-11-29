@@ -199,4 +199,6 @@ The decisions behind these requirements are ADRs in [adr/](adr/); the old decisi
 - **REQ-TEST-09** The validated corpus shall include professional-camera clips: the committed
   `testdata/sony_a6700.mp4` and the bootstrap-downloadable
   `testdata/dji_ronin4d_4k_prores4444_25fps.mov`. [real-fixture] [verified]
-- **REQ-TEST-10** The tests shall cover 64-bit box sizes with a crafted input. [verified]
+- **REQ-TEST-10** The tests shall cover 64-bit box sizes with crafted inputs: inline bytes and the
+  committed synthetic `testdata/box64_extended_size.mp4`, whose `moov` and `mdat` use `size=1`.
+  [verified]

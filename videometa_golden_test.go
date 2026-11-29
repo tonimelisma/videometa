@@ -1,6 +1,8 @@
 package videometa
 
 import (
+	"bytes"
+	"encoding/binary"
 	"encoding/json"
 	"fmt"
 	"math"
@@ -319,6 +321,26 @@ func TestGoldenNonfaststart(t *testing.T) {
 	c := qt.New(t)
 	testGoldenExhaustive(c, "testdata/nonfaststart.mp4", "testdata/nonfaststart.mp4.exiftool.json",
 		[]string{"QuickTime", "Composite"})
+}
+
+// Validates: REQ-NF-04, REQ-BOX-02, REQ-TEST-10
+func TestGoldenBox64ExtendedSize(t *testing.T) {
+	c := qt.New(t)
+	const fixture = "testdata/box64_extended_size.mp4"
+
+	// The fixture is only evidence if moov and mdat really use the size=1
+	// extended form; check the headers before trusting the golden match
+	// (encoding/binary is fine here: a bounded read of a 2 KB test file).
+	data, err := os.ReadFile(fixture)
+	c.Assert(err, qt.IsNil)
+	for _, box := range []string{"moov", "mdat"} {
+		at := bytes.Index(data, []byte(box))
+		c.Assert(at >= 4, qt.IsTrue, qt.Commentf("%s box not found", box))
+		c.Assert(binary.BigEndian.Uint32(data[at-4:at]), qt.Equals, uint32(1), qt.Commentf("%s size field", box))
+		c.Assert(binary.BigEndian.Uint64(data[at+4:at+12]) > 0, qt.IsTrue, qt.Commentf("%s extended size", box))
+	}
+
+	testGoldenExhaustive(c, fixture, fixture+".exiftool.json", []string{"QuickTime", "Composite"})
 }
 
 // Validates: REQ-NF-04, REQ-VENDOR-04, REQ-TEST-09

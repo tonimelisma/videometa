@@ -45,16 +45,16 @@ That script verifies the committed validated fixtures, bootstraps the downloadab
 | `testdata/dji_inspire3_car_4k120_rec709.mov` | DJI drone fixture | Scriptable now, downloaded locally | [DJI Inspire 3 Samples](https://www.dji.com/inspire-3/samples) |
 | `testdata/dji_ronin4d_4k_prores4444_25fps.mov` | Professional camera fixture beyond the existing Sony A6700 sample | Scriptable now, downloaded locally | [DJI Ronin 4D Samples](https://www.dji.com/ronin-4d/samples) |
 | `testdata/sony_a6700.mp4` | Sony professional-camera fixture | Committed in repo | Sony A6700 original recording |
+| `testdata/box64_extended_size.mp4` | Synthetic parser fixture for `size=1` 64-bit box sizes (regression coverage, not a support claim) | Committed in repo | Crafted from `testdata/minimal.mp4`, see [Crafted fixtures](#crafted-fixtures) |
 
 ## Remaining Fixture Gaps
 
-Tracked in [#41](https://github.com/tonimelisma/videometa/issues/41) (Canon / Panasonic) and [#42](https://github.com/tonimelisma/videometa/issues/42) (64-bit box sizes).
+Tracked in [#41](https://github.com/tonimelisma/videometa/issues/41) (Canon / Panasonic).
 
 | Local filename | Why we need it | Acquisition mode | Current source |
 |---|---|---|---|
 | `testdata/panasonic_pro_camera.mov` | Panasonic/LUMIX professional camera fixture | Manual only | [LUMIX Cinema](https://shop.panasonic.com/pages/lumix-cinema), [GH5 Video Gallery](https://www.panasonic.com/global/consumer/lumix-index/gh/gh5_video.html), [GH5S Video Gallery](https://www.panasonic.com/global/consumer/lumix-index/gh/gh5s_video.html) |
 | `testdata/canon_pro_camera.mov` | Canon professional camera fixture | Manual only | [Canon EOS C70](https://www.usa.canon.com/internet/portal/us/home/products/details/cameras/cinema-eos/eos-c70), [Canon EOS R5 C](https://www.usa.canon.com/internet/portal/us/home/products/details/cameras/cinema-eos/eos-r5-c) |
-| `testdata/box64_extended_size.mp4` | Parser/conformance fixture for 64-bit box sizes | Crafted locally, not downloaded | Create a tiny synthetic fixture; this does not need to be camera footage |
 
 ## Scriptable Fixtures
 
@@ -76,6 +76,18 @@ Tracked in [#41](https://github.com/tonimelisma/videometa/issues/41) (Canon / Pa
 - Local path: `testdata/dji_ronin4d_4k_prores4444_25fps.mov`
 - Official page: [DJI Ronin 4D Samples](https://www.dji.com/ronin-4d/samples)
 - Verified direct asset URL: embedded in `script/fixture_bootstrap.tsv`
+
+## Crafted Fixtures
+
+### 64-bit box sizes
+
+- Local path: `testdata/box64_extended_size.mp4`
+- Recipe: copy `testdata/minimal.mp4`, rewrite the `moov` and `mdat` box headers in the extended
+  form (32-bit size `1`, the fourcc, then a 64-bit size 8 bytes larger than the original box), and
+  add 16 to each `stco` chunk offset because the media data moved by two 8-byte header extensions.
+  Nothing else changes; `exiftool -validate` reports `OK` and the clip still decodes.
+- It is synthetic, so it is regression coverage only (ADR 0012); a real clip over 4 GB is not
+  needed for the parser path.
 
 ## Manual-Only Fixtures
 

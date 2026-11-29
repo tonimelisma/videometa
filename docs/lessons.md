@@ -18,7 +18,6 @@ deleted here.
 
 - GoPro metadata has no real-file validation in CI until a new public source exists
   ([#40](https://github.com/tonimelisma/videometa/issues/40)).
-- No Canon or Panasonic professional footage, and no file-level 64-bit box-size fixture
-  ([#41](https://github.com/tonimelisma/videometa/issues/41),
-  [#42](https://github.com/tonimelisma/videometa/issues/42)); tracked in
+- No Canon or Panasonic professional footage
+  ([#41](https://github.com/tonimelisma/videometa/issues/41)); tracked in
   [#43](https://github.com/tonimelisma/videometa/issues/43).
