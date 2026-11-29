@@ -1,6 +1,9 @@
 package videometa
 
 import (
+	"bytes"
+	"encoding/binary"
+	"math"
 	"testing"
 
 	qt "github.com/frankban/quicktest"
@@ -95,4 +98,65 @@ func TestCleanQTStringKeepsLineBreaks(t *testing.T) {
 	// exiftool keeps the line structure of multi-line UTF-8 values such as
 	// Panasonic's clip XML; only NULs and other control characters go.
 	c.Assert(cleanQTString("<a>\n  <b>\r\n\t</b>\x00\x01</a>  "), qt.Equals, "<a>\n  <b>\r\n\t</b></a>  ")
+}
+
+type mdtaTestItem struct {
+	key      string
+	dataType uint32
+	payload  []byte
+}
+
+// buildMdtaMovie builds a movie whose moov/meta holds the given keys and
+// their single-value ilst entries.
+func buildMdtaMovie(items ...mdtaTestItem) []byte {
+	var keys, ilst bytes.Buffer
+	keys.Write([]byte{0, 0, 0, 0})
+	_ = binary.Write(&keys, binary.BigEndian, uint32(len(items)))
+	for i, item := range items {
+		_ = binary.Write(&keys, binary.BigEndian, uint32(8+len(item.key)))
+		keys.WriteString("mdta")
+		keys.WriteString(item.key)
+
+		var data bytes.Buffer
+		_ = binary.Write(&data, binary.BigEndian, item.dataType)
+		data.Write([]byte{0, 0, 0, 0}) // locale
+		data.Write(item.payload)
+		entry := buildBox("data", data.Bytes())
+		_ = binary.Write(&ilst, binary.BigEndian, uint32(8+len(entry)))
+		_ = binary.Write(&ilst, binary.BigEndian, uint32(i+1))
+		ilst.Write(entry)
+	}
+	meta := buildMetaBox(buildMetaHdlr("mdta", ""), buildBox("keys", keys.Bytes()), buildBox("ilst", ilst.Bytes()))
+	return append(buildFTYPBox(), buildBox("moov", append(buildMinimalMvhdPayload(1000, 5000), meta...))...)
+}
+
+// Validates: REQ-QT-03, REQ-QT-07
+func TestQuickTimeWellKnownNumericTypes(t *testing.T) {
+	c := qt.New(t)
+
+	// exiftool's QuickTimeFormat: 21 and 22 are signed and unsigned big-endian
+	// integers of 1, 2, 4 or 8 bytes, 23 is float32 and 24 is float64.
+	float32Bytes := binary.BigEndian.AppendUint32(nil, math.Float32bits(5))
+	float64Bytes := binary.BigEndian.AppendUint64(nil, math.Float64bits(1.5))
+	data := buildMdtaMovie(
+		mdtaTestItem{key: "test.signed8", dataType: 21, payload: []byte{0xff}},
+		mdtaTestItem{key: "test.signed16", dataType: 21, payload: []byte{0xff, 0xfe}},
+		mdtaTestItem{key: "test.unsigned16", dataType: 22, payload: []byte{0x01, 0x02}},
+		mdtaTestItem{key: "test.float32", dataType: 23, payload: float32Bytes},
+		mdtaTestItem{key: "test.float64", dataType: 24, payload: float64Bytes},
+	)
+
+	metadata, err := DecodeAll(Options{R: readerSeekerFromBytes(data), Sources: QUICKTIME})
+	c.Assert(err, qt.IsNil)
+	got := make(map[string]any)
+	for _, tag := range metadata.Tags.QuickTime().Namespace("moov/meta/keys").All() {
+		got[tag.Tag] = tag.Value
+	}
+	c.Assert(got, qt.DeepEquals, map[string]any{
+		"TestSigned8":    int64(-1),
+		"TestSigned16":   int64(-2),
+		"TestUnsigned16": uint64(258),
+		"TestFloat32":    float64(5),
+		"TestFloat64":    1.5,
+	})
 }

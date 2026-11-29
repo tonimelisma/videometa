@@ -8,28 +8,16 @@ import (
 	"unicode/utf8"
 )
 
-// iTunes/QuickTime data type indicators (well-known types).
+// QuickTime well-known data types (the `data` atom's type indicator), as
+// exiftool's QuickTimeFormat reads them: 21 and 22 are signed and unsigned
+// big-endian integers of 1, 2, 4 or 8 bytes, 23 is float32 and 24 float64.
 const (
-	qtDataTypeUTF8      = 1
-	qtDataTypeUTF16BE   = 2
-	qtDataTypeSJIS      = 3
-	qtDataTypeHTML      = 6
-	qtDataTypeXML       = 7
-	qtDataTypeUUID      = 8
-	qtDataTypeISRC      = 9
-	qtDataTypeBMP       = 14
-	qtDataTypeJPEG      = 13
-	qtDataTypePNG       = 14
-	qtDataTypeSInt8     = 21
-	qtDataTypeUInt8     = 22
-	qtDataTypeSInt16BE  = 23
-	qtDataTypeUInt16BE  = 24
-	qtDataTypeSInt32BE  = 25
-	qtDataTypeUInt32BE  = 26
-	qtDataTypeSInt64BE  = 27
-	qtDataTypeUInt64BE  = 28
-	qtDataTypeFloat32BE = 29
-	qtDataTypeFloat64BE = 30
+	qtDataTypeUTF8    = 1
+	qtDataTypeUTF16BE = 2
+	qtDataTypeSInt    = 21
+	qtDataTypeUInt    = 22
+	qtDataTypeFloat32 = 23
+	qtDataTypeFloat64 = 24
 )
 
 // decodeIlst parses the ilst (item list) box containing QuickTime metadata atoms.
@@ -91,14 +79,9 @@ func (d *videoDecoderMP4) decodeIlstAtomData(atomStart int64, atomSize uint64, t
 			switch {
 			case (tagName == "TrackNumber" || tagName == "DiskNumber") && typeIndicator == 0 && valueLen >= 6:
 				value = d.decodeTrackDiskNumber(valueLen)
-			case tagName == "BeatsPerMinute" && typeIndicator == qtDataTypeSInt8 && valueLen >= 2:
+			case tagName == "BeatsPerMinute" && typeIndicator == qtDataTypeSInt && valueLen >= 2:
 				// tmpo stores BPM as big-endian uint16, but type indicator may incorrectly say int8.
 				value = int(binary.BigEndian.Uint16(d.readBytes(valueLen)[:2]))
-			case tagName == "AndroidCaptureFPS" && typeIndicator == qtDataTypeSInt16BE && valueLen == 4:
-				// Android mdta capture FPS is stored as a float32 despite the atypical
-				// data flag value 0x17 that exiftool reports for this key.
-				bits := d.read4()
-				value = float64(math.Float32frombits(bits))
 			default:
 				value = d.decodeQTValue(typeIndicator, valueLen)
 			}
@@ -190,22 +173,22 @@ func (d *videoDecoderMP4) decodeQTValue(typeIndicator uint32, valueLen int) any 
 	case qtDataTypeUTF16BE:
 		data := d.readBytes(valueLen)
 		return decodeUTF16BE(data)
-	case qtDataTypeSInt8, qtDataTypeSInt16BE, qtDataTypeSInt32BE, qtDataTypeSInt64BE:
+	case qtDataTypeSInt:
 		if valueLen < 1 {
 			return nil
 		}
 		return int64(readBEIntN(d.readBytes(valueLen)))
-	case qtDataTypeUInt8, qtDataTypeUInt16BE, qtDataTypeUInt32BE, qtDataTypeUInt64BE:
+	case qtDataTypeUInt:
 		if valueLen < 1 {
 			return nil
 		}
 		return readBEUintN(d.readBytes(valueLen))
-	case qtDataTypeFloat32BE:
+	case qtDataTypeFloat32:
 		if valueLen >= 4 {
 			bits := d.read4()
 			return float64(math.Float32frombits(bits))
 		}
-	case qtDataTypeFloat64BE:
+	case qtDataTypeFloat64:
 		if valueLen >= 8 {
 			bits := d.read8()
 			return math.Float64frombits(bits)
