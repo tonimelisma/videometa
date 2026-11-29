@@ -17,6 +17,6 @@ deleted here.
 
 ## Open problems
 
-- No Canon or Panasonic professional footage
+- No freely licensed Panasonic/LUMIX footage
   ([#41](https://github.com/tonimelisma/videometa/issues/41)); tracked in
   [#43](https://github.com/tonimelisma/videometa/issues/43).

@@ -25,6 +25,9 @@ func FuzzDecodeMP4(f *testing.F) {
 		}
 		f.Add(data)
 	}
+	for _, seed := range syntheticFuzzSeeds() {
+		f.Add(seed)
+	}
 	f.Add([]byte{0, 0, 0, 20, 'f', 't', 'y', 'p', 'i', 's', 'o', 'm'})
 	f.Add([]byte{0, 0, 0, 8, 'f', 't'})
 
@@ -61,6 +64,9 @@ func FuzzDecodeAllMP4(f *testing.F) {
 		}
 		f.Add(data)
 	}
+	for _, seed := range syntheticFuzzSeeds() {
+		f.Add(seed)
+	}
 	f.Add([]byte{0, 0, 0, 20, 'f', 't', 'y', 'p', 'i', 's', 'o', 'm'})
 	f.Add([]byte{0, 0, 0, 8, 'f', 't'})
 
@@ -74,4 +80,13 @@ func FuzzDecodeAllMP4(f *testing.F) {
 			t.Errorf("expected InvalidFormatError, got: %T: %v", err, err)
 		}
 	})
+}
+
+// syntheticFuzzSeeds covers decoder paths that no committed fixture reaches:
+// Canon user data strings with a zero terminator, and an audio channel layout.
+func syntheticFuzzSeeds() [][]byte {
+	udta := buildBox("udta", append(buildBox("CNMN", []byte("Canon EOS 550D\x00\x00")), 0, 0, 0, 0))
+	canon := append(buildFTYPBox(), buildBox("moov", append(buildMinimalMvhdPayload(1000, 5000), udta...))...)
+	stereo := buildSoundTrackWithChannelLayout([]byte{0, 0, 0, 0, 0x00, 0x65, 0x00, 0x02, 0, 0, 0, 0, 0, 0, 0, 0})
+	return [][]byte{canon, stereo}
 }

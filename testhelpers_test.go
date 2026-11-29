@@ -18,6 +18,7 @@ const (
 	committedGoProHero8    = "testdata/gopro_hero8.mp4"
 	committedGoProMax      = "testdata/gopro_max_heromode.mp4"
 
+	bootstrappedCanon550DFixture  = "testdata/canon_eos_550d.mov"
 	bootstrappedDJIInspireFixture = "testdata/dji_inspire3_car_4k120_rec709.mov"
 	bootstrappedDJIRoninFixture   = "testdata/dji_ronin4d_4k_prores4444_25fps.mov"
 )

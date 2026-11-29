@@ -378,6 +378,14 @@ func TestGoldenGoProMaxMP4(t *testing.T) {
 		[]string{"QuickTime", "Composite"})
 }
 
+// Validates: REQ-NF-04, REQ-VENDOR-01, REQ-VENDOR-04, REQ-TEST-11
+func TestGoldenCanonEOS550DMOV(t *testing.T) {
+	requireBootstrappedFixture(t, bootstrappedCanon550DFixture)
+	c := qt.New(t)
+	testGoldenExhaustive(c, bootstrappedCanon550DFixture, bootstrappedCanon550DFixture+".exiftool.json",
+		[]string{"QuickTime", "Composite"})
+}
+
 // Validates: REQ-NF-04, REQ-VENDOR-04, REQ-TEST-08
 func TestGoldenDJIInspire3MOV(t *testing.T) {
 	requireBootstrappedFixture(t, bootstrappedDJIInspireFixture)

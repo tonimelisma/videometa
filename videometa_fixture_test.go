@@ -20,6 +20,12 @@ func TestCommittedGoProFixturesAvailable(t *testing.T) {
 	assertFixtureAvailable(c, committedGoProMax)
 }
 
+// Validates: REQ-TEST-11
+func TestBootstrappedCanon550DFixtureAvailable(t *testing.T) {
+	c := qt.New(t)
+	assertBootstrappedFixtureAvailable(c, bootstrappedCanon550DFixture)
+}
+
 // Validates: REQ-TEST-08
 func TestBootstrappedDJIInspire3FixtureAvailable(t *testing.T) {
 	c := qt.New(t)

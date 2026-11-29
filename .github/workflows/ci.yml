@@ -50,6 +50,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
+            testdata/canon_eos_550d.mov
             testdata/dji_inspire3_car_4k120_rec709.mov
             testdata/dji_ronin4d_4k_prores4444_25fps.mov
           key: ${{ runner.os }}-bootstrap-fixtures-${{ hashFiles('script/fixture_bootstrap.tsv') }}

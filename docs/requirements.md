@@ -113,8 +113,9 @@ The decisions behind these requirements are ADRs in [adr/](adr/); the old decisi
 ## Vendor container metadata
 
 - **REQ-VENDOR-01** The package shall decode the validated vendor container metadata families:
-  Pentax `moov/udta/TAGS`, Sony UUID-PROF, Sony UUID-USMT/MTDT, Sony NRTM, and GoPro
-  `udta`/GPMF. [real-fixture] [verified]
+  Pentax `moov/udta/TAGS`, Sony UUID-PROF, Sony UUID-USMT/MTDT, Sony NRTM, GoPro
+  `udta`/GPMF, and the Canon `moov/udta` strings `CNCV`, `CNMN` and `CNFV`. [real-fixture]
+  [verified]
 - **REQ-VENDOR-02** The package shall emit vendor tags with `Source=VENDOR` and namespaces of the
   form `VendorName/route`. [real-fixture] [verified]
 - **REQ-VENDOR-03** The package shall keep repeated vendor tags lossless and queryable in decode
@@ -202,3 +203,5 @@ The decisions behind these requirements are ADRs in [adr/](adr/); the old decisi
 - **REQ-TEST-10** The tests shall cover 64-bit box sizes with crafted inputs: inline bytes and the
   committed synthetic `testdata/box64_extended_size.mp4`, whose `moov` and `mdat` use `size=1`.
   [verified]
+- **REQ-TEST-11** The validated corpus shall include a Canon camera MOV, the
+  bootstrap-downloadable `testdata/canon_eos_550d.mov` (EOS 550D). [real-fixture] [verified]

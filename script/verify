@@ -17,7 +17,7 @@ go tool cover -func=cover.out | grep total
 # The goldens cover the bootstrap-downloadable fixtures too, so regeneration needs them. Like the
 # fixture tests, it is skipped when they are absent, unless VIDEOMETA_REQUIRE_LOCAL_FIXTURES=1.
 missing=""
-for f in dji_inspire3_car_4k120_rec709.mov dji_ronin4d_4k_prores4444_25fps.mov; do
+for f in canon_eos_550d.mov dji_inspire3_car_4k120_rec709.mov dji_ronin4d_4k_prores4444_25fps.mov; do
   [ -f "testdata/$f" ] || missing="$missing $f"
 done
 if [ -n "$missing" ] && [ "${VIDEOMETA_REQUIRE_LOCAL_FIXTURES:-}" != 1 ]; then

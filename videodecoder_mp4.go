@@ -1075,8 +1075,47 @@ func (d *videoDecoderMP4) decodeAudioSampleEntry(entryStart int64, entrySize uin
 			d.decodeWave(subStart, subSize)
 		case "btrt":
 			d.decodeBtrt()
+		case "chan":
+			d.decodeChannelLayout(subSize - 8)
 		}
 		d.seekToBoxEnd(subStart, subSize)
+	}
+}
+
+// Audio channel layout (`chan`) payload limits and the layout values that
+// describe channels individually instead of carrying a channel count.
+const (
+	maxChannelLayoutPayload         = 64 * 1024
+	channelLayoutUseDescriptions    = 0
+	channelLayoutUseChannelBitmap   = 1
+	channelLayoutFlagsOffset        = 4
+	channelLayoutChannelCountOffset = 6
+)
+
+// decodeChannelLayout parses the AudioChannelLayout box the way exiftool's
+// QuickTime ChannelLayout table does: after version and flags, the 32-bit
+// layout tag is read as two 16-bit fields, LayoutFlags and, unless the layout
+// uses channel descriptions or a channel bitmap, AudioChannels. The bitmap and
+// per-channel descriptions are not decoded.
+func (d *videoDecoderMP4) decodeChannelLayout(payloadLen uint64) {
+	if payloadLen > maxChannelLayoutPayload {
+		if d.opts.Warnf != nil {
+			d.opts.Warnf("skip chan box: %d-byte payload exceeds %d bytes", payloadLen, maxChannelLayoutPayload)
+		}
+		return
+	}
+	if !d.opts.Sources.Has(QUICKTIME) || payloadLen < channelLayoutChannelCountOffset {
+		return
+	}
+	restore := d.withQuickTimeNamespace(d.trackNamespace("moov/trak/mdia/minf/stbl/stsd/audio/chan"))
+	defer restore()
+
+	data := d.readBytes(int(payloadLen))
+	layoutFlags := int(readBEUintN(data[channelLayoutFlagsOffset:channelLayoutChannelCountOffset]))
+	d.emitQuickTimeTag("LayoutFlags", layoutFlags)
+	if len(data) >= channelLayoutChannelCountOffset+2 &&
+		layoutFlags != channelLayoutUseDescriptions && layoutFlags != channelLayoutUseChannelBitmap {
+		d.emitQuickTimeTag("AudioChannels", int(readBEUintN(data[channelLayoutChannelCountOffset:channelLayoutChannelCountOffset+2])))
 	}
 }
 
@@ -1118,15 +1157,21 @@ func (d *videoDecoderMP4) decodeBtrt() {
 	}
 }
 
+// userDataBoxHeaderSize is the smallest box header: 32-bit size plus fourcc.
+const userDataBoxHeaderSize = 8
+
 // decodeUdta iterates the user data box.
-// Handles meta containers, old-style QuickTime text atoms (©xxx), vendor TAGS
-// atoms, and UUID boxes.
+// Handles meta containers, old-style QuickTime text atoms (©xxx), vendor atoms
+// (Pentax TAGS, GoPro, Canon strings), and UUID boxes.
 func (d *videoDecoderMP4) decodeUdta(udtaStart int64, udtaSize uint64) {
 	restore := d.withQuickTimeNamespace("moov/udta")
 	defer restore()
 
 	udtaEnd := boxEnd(udtaStart, udtaSize)
-	for d.pos() < udtaEnd {
+	// A user data list may end with a 32-bit zero terminator (Canon writes
+	// one), so stop when no full box header fits; reading one would run past
+	// the end of the file when udta is the last box.
+	for udtaEnd-d.pos() >= userDataBoxHeaderSize {
 		startPos := d.pos()
 		boxSize, boxType, isEOF := d.readBoxHeader()
 		if isEOF {
@@ -1167,6 +1212,10 @@ func (d *videoDecoderMP4) decodeUdta(udtaStart int64, udtaSize uint64) {
 				if dataLen > 0 && dataLen < 1024*1024 {
 					d.decodeGoProGPMF(d.readBytes(dataLen))
 				}
+			}
+		case canonUserDataTags[boxTypeStr] != "":
+			if d.opts.Sources.Has(VENDOR) {
+				d.decodeCanonUserDataString(boxTypeStr, int(boxSize)-8)
 			}
 		case boxTypeStr == "uuid":
 			d.decodeUUID(startPos, boxSize)

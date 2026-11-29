@@ -23,6 +23,7 @@ The script is intentionally full-service, but it downloads smaller fixtures firs
 
 Today that means:
 
+- `testdata/canon_eos_550d.mov`
 - `testdata/dji_inspire3_car_4k120_rec709.mov`
 - `testdata/dji_ronin4d_4k_prores4444_25fps.mov`
 
@@ -42,6 +43,7 @@ That script verifies the committed validated fixtures, bootstraps the downloadab
 | `testdata/google.mp4` | Android phone clip with real smartphone metadata and GPS behavior | Committed in repo | Pixel 9 Pro original recording |
 | `testdata/gopro_hero8.mp4` | GoPro HERO8 Black clip with real GoPro `udta`/GPMF metadata | Committed in repo | [gopro/gpmf-parser `samples/hero8.mp4`](https://github.com/gopro/gpmf-parser/blob/40a3826be167b7683a1500d68ef8faad560e7148/samples/hero8.mp4), MIT (see [GoPro samples](#gopro-samples)) |
 | `testdata/gopro_max_heromode.mp4` | GoPro MAX (HERO mode) clip with repeated GPMF device entries and GPS | Committed in repo | [gopro/gpmf-parser `samples/max-heromode.mp4`](https://github.com/gopro/gpmf-parser/blob/40a3826be167b7683a1500d68ef8faad560e7148/samples/max-heromode.mp4), MIT (see [GoPro samples](#gopro-samples)) |
+| `testdata/canon_eos_550d.mov` | Canon EOS camera MOV with Canon `moov/udta` strings and a QuickTime V1 sound entry with `chan` | Scriptable now, downloaded locally | [Internet Archive mirror of Flickr video 5561286486](https://archive.org/details/Flickr-5561286486), CC BY 2.0 (see [Canon EOS 550D](#canon-eos-550d)) |
 | `testdata/dji_inspire3_car_4k120_rec709.mov` | DJI drone fixture | Scriptable now, downloaded locally | [DJI Inspire 3 Samples](https://www.dji.com/inspire-3/samples) |
 | `testdata/dji_ronin4d_4k_prores4444_25fps.mov` | Professional camera fixture beyond the existing Sony A6700 sample | Scriptable now, downloaded locally | [DJI Ronin 4D Samples](https://www.dji.com/ronin-4d/samples) |
 | `testdata/sony_a6700.mp4` | Sony professional-camera fixture | Committed in repo | Sony A6700 original recording |
@@ -49,12 +51,13 @@ That script verifies the committed validated fixtures, bootstraps the downloadab
 
 ## Remaining Fixture Gaps
 
-Tracked in [#41](https://github.com/tonimelisma/videometa/issues/41) (Canon / Panasonic).
+Tracked in [#41](https://github.com/tonimelisma/videometa/issues/41) (Panasonic) and
+[#43](https://github.com/tonimelisma/videometa/issues/43). A Canon Cinema EOS clip (C70, R5 C) would
+still add coverage beyond the EOS 550D, but no freely licensed original was found.
 
 | Local filename | Why we need it | Acquisition mode | Current source |
 |---|---|---|---|
 | `testdata/panasonic_pro_camera.mov` | Panasonic/LUMIX professional camera fixture | Manual only | [LUMIX Cinema](https://shop.panasonic.com/pages/lumix-cinema), [GH5 Video Gallery](https://www.panasonic.com/global/consumer/lumix-index/gh/gh5_video.html), [GH5S Video Gallery](https://www.panasonic.com/global/consumer/lumix-index/gh/gh5s_video.html) |
-| `testdata/canon_pro_camera.mov` | Canon professional camera fixture | Manual only | [Canon EOS C70](https://www.usa.canon.com/internet/portal/us/home/products/details/cameras/cinema-eos/eos-c70), [Canon EOS R5 C](https://www.usa.canon.com/internet/portal/us/home/products/details/cameras/cinema-eos/eos-r5-c) |
 
 ## Committed Third-Party Fixtures
 
@@ -72,6 +75,19 @@ Tracked in [#41](https://github.com/tonimelisma/videometa/issues/41) (Canon / Pa
   never depends on a third-party link again (the earlier HERO12 share-page fixture lost its source).
 
 ## Scriptable Fixtures
+
+### Canon EOS 550D
+
+- Local path: `testdata/canon_eos_550d.mov` (72,944,852 bytes, SHA-256
+  `b252254fee8e027fce854f6aed16169baea071221d9bf208855a93e1b1e53599`)
+- Work: "MVI_0963" by Flickr user [25797459@N06](https://www.flickr.com/photos/25797459@N06/),
+  [original on Flickr](https://www.flickr.com/photos/25797459@N06/5561286486), licensed
+  [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Unmodified original camera file.
+- Download: the Internet Archive's copy of the Flickr original,
+  [archive.org/details/Flickr-5561286486](https://archive.org/details/Flickr-5561286486); direct
+  asset URL in `script/fixture_bootstrap.tsv`.
+- It is an EOS 550D (Rebel T2i) MOV: `ftyp`, `mdat`, then `moov`, with `CNCV`, `CNMN`, `CNFV` and
+  `CNDB` in `moov/udta` and the QuickTime user-data zero terminator.
 
 ### DJI Inspire 3
 
@@ -108,16 +124,6 @@ Recommended acquisition:
 1. Start from an original LUMIX `.mov` or `.mp4` camera file.
 2. Prefer a short clip copied directly from the camera card.
 3. Save it as `testdata/panasonic_pro_camera.mov`.
-
-### Canon professional camera clip
-
-Target path: `testdata/canon_pro_camera.mov`
-
-Recommended acquisition:
-
-1. Start from an original Canon Cinema EOS or hybrid-camera video file.
-2. Prefer a short clip copied directly from camera media.
-3. Save it as `testdata/canon_pro_camera.mov`.
 
 ## After Downloading or Copying a Fixture
 

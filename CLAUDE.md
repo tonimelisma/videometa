@@ -4,8 +4,8 @@
 
 `videometa` is a pure-Go library that reads video-native and container-native metadata from
 MP4/MOV (ISOBMFF) files: QuickTime metadata, Apple and Android `mdta`, vendor families (Pentax
-`TAGS`, Sony UUID-PROF, USMT/MTDT and NRTM, GoPro `udta`/GPMF) and the video configuration
-(dimensions, duration, rotation, codec). It ships as a Go module (`github.com/tonimelisma/videometa`),
+`TAGS`, Sony UUID-PROF, USMT/MTDT and NRTM, GoPro `udta`/GPMF, Canon `udta` strings) and the
+video configuration (dimensions, duration, rotation, codec). It ships as a Go module (`github.com/tonimelisma/videometa`),
 tagged `vX.Y.Z`; exiftool is its correctness oracle. It is a companion to
 [bep/imagemeta](https://github.com/bep/imagemeta) in spirit; usage is in `README.md`.
 
@@ -94,9 +94,9 @@ tagged `vX.Y.Z`; exiftool is its correctness oracle. It is a companion to
   boundary; never swallow one — a handled partial failure goes to `Warnf`.
 - Fixtures: committed validated fixtures are `testdata/IMG_5179.MOV`, `testdata/google.mp4`,
   `testdata/sony_a6700.mp4` and the GoPro samples `testdata/gopro_hero8.mp4` and
-  `testdata/gopro_max_heromode.mp4` (MIT, `testdata/gopro_LICENSE.txt`). The large public DJI
-  samples are gitignored and restored by `script/check-local-fixtures.sh`; their tests skip when
-  absent unless `VIDEOMETA_REQUIRE_LOCAL_FIXTURES=1`, which CI sets. Acquisition rules and every
+  `testdata/gopro_max_heromode.mp4` (MIT, `testdata/gopro_LICENSE.txt`). The large public Canon
+  and DJI samples are gitignored and restored by `script/check-local-fixtures.sh`; their tests
+  skip when absent unless `VIDEOMETA_REQUIRE_LOCAL_FIXTURES=1`, which CI sets. Acquisition rules and every
   fixture's source and license are in `docs/fixture-acquisition.md`.
 
 ## Commands
@@ -170,7 +170,7 @@ of merged PRs. That information belongs in the PR and its comments.
   when CI succeeds on a push to main, it tags that commit `v<series>.<next patch>` and publishes
   the GitHub Release, with `docs/releases/<tag>.md` as the body if that file exists at the commit
   and generated notes otherwise. It never re-runs verification and never releases an already
-  tagged commit. `VERSION` holds the series (`0.2`); start a new series by editing it in a PR.
+  tagged commit. `VERSION` holds the series (`0.3`); start a new series by editing it in a PR.
   Pre-1.0, an exported API, tag-name, namespace or support-policy change, or a new validated
   metadata family, starts a new minor series; everything else ships as the next patch.
 

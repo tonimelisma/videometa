@@ -35,6 +35,7 @@ Embedded image metadata payloads are intentionally not part of this pipeline. `v
 | ARCH-FILE-04 | `metadecoder_quicktime.go` | QuickTime `ilst`/freeform/mdta parser, locale handling, tag name tables | REQ-QT-* |
 | ARCH-FILE-05 | `metadecoder_quicktime_pentax.go` | Pentax `TAGS` vendor metadata family | REQ-VENDOR-* |
 | ARCH-FILE-06 | `metadecoder_quicktime_gopro.go` | GoPro `udta`/GPMF vendor metadata family | REQ-VENDOR-* |
+| ARCH-FILE-15 | `metadecoder_quicktime_canon.go` | Canon `moov/udta` string boxes (`CNCV`, `CNMN`, `CNFV`) | REQ-VENDOR-* |
 | ARCH-FILE-07 | `metadecoder_sony_nrtm.go` | Sony NRTM XML vendor metadata parser | REQ-VENDOR-* |
 | ARCH-FILE-08 | `errors.go` | InvalidFormatError helpers for malformed container input | REQ-NF-06 |
 | ARCH-FILE-09 | `datetime.go` | Video-metadata timestamp parsing and exiftool-format normalization | REQ-API-11, REQ-QT-08 |
@@ -66,12 +67,13 @@ Embedded image metadata payloads are intentionally not part of this pipeline. `v
 | `ftyp` | Validate brand, set MOV/MP4 mode |
 | `moov/mvhd` | -> CONFIG: timestamps, duration, timescale |
 | `moov/trak/tkhd` | -> CONFIG: dimensions, rotation |
-| `moov/trak/mdia/minf/stbl/stsd` | -> CONFIG: codec fourcc + validated child atoms (`fiel`, `colr`, `pasp`, `btrt`) |
+| `moov/trak/mdia/minf/stbl/stsd` | -> CONFIG: codec fourcc + validated child atoms (`fiel`, `colr`, `pasp`, `btrt`; audio `wave`, `chan`) |
 | `moov/udta/meta` | Parse as FullBox, descend |
 | `moov/udta/meta/ilst` | -> QuickTime decoder |
 | `moov/udta/meta/ilst/----` | -> QuickTime freeform decoder |
 | `moov/udta/TAGS` | -> Pentax vendor decoder |
 | `moov/udta/FIRM`, `LENS`, `CAME`, `MUID`, `GPMF` | -> GoPro vendor decoder |
+| `moov/udta/CNCV`, `CNMN`, `CNFV` | -> Canon vendor decoder (`CNTH` thumbnails and `CNDB` are skipped) |
 | `moov/udta/©xxx` | -> QuickTime old-style text atoms |
 | `moov/trak/tref/cdsc` | -> `ContentDescribes` |
 | `moov/trak/mdia/minf/gmhd/gmin` | -> generic media header tags |
@@ -106,7 +108,7 @@ They are not “temporarily unsupported”; they are out of scope by design.
 ### Namespace Contract
 
 - QuickTime/container namespaces are exact route identities with 1-based track ordinals where needed, e.g. `moov/trak[1]/mdia/hdlr`
-- Vendor namespaces use `VendorName/route`, e.g. `Pentax/moov/udta/TAGS`, `Sony/uuid/USMT`, `Sony/meta/nrtm`, `GoPro/moov/udta/GPMF`
+- Vendor namespaces use `VendorName/route`, e.g. `Pentax/moov/udta/TAGS`, `Sony/uuid/USMT`, `Sony/meta/nrtm`, `GoPro/moov/udta/GPMF`, `Canon/moov/udta/CNMN`
 - `SourceTags.Namespace(name)` returns a lossless `NamespaceTags` view
 - Repeated tags inside one namespace remain queryable in decode order via `NamespaceTags.Find()` and `SourceTags.FindInNamespace()`
 
@@ -146,7 +148,7 @@ ISOBMFF parsing is always big-endian. Vendor sub-decoders parse their own payloa
 | ARCH-TEST-05 | CI restores bootstrap-downloadable fixtures and runs `script/verify` (format, lint, CGO-free build, race tests with coverage, `go generate ./gen` with a diff of the grouped and ordered goldens, `script/process-check`); `CI gate` blocks the merge when any job failed | REQ-NF-10 |
 | ARCH-TEST-06 | `script/check-local-fixtures.sh` verifies committed validated fixtures, restores public bootstrap fixtures into the current checkout, and supports hard-fail release mode via `VIDEOMETA_REQUIRE_LOCAL_FIXTURES=1` | REQ-NF-11 |
 
-The validated real-fixture corpus is split between committed fixtures (`IMG_5179.MOV`, `google.mp4`, `sony_a6700.mp4`, `gopro_hero8.mp4`, `gopro_max_heromode.mp4`) and bootstrap-downloadable fixtures (`dji_inspire3_car_4k120_rec709.mov`, `dji_ronin4d_4k_prores4444_25fps.mov`). Hosted CI restores the downloadable subset before running the hard gate, so every validated fixture is checked in CI.
+The validated real-fixture corpus is split between committed fixtures (`IMG_5179.MOV`, `google.mp4`, `sony_a6700.mp4`, `gopro_hero8.mp4`, `gopro_max_heromode.mp4`) and bootstrap-downloadable fixtures (`canon_eos_550d.mov`, `dji_inspire3_car_4k120_rec709.mov`, `dji_ronin4d_4k_prores4444_25fps.mov`). Hosted CI restores the downloadable subset before running the hard gate, so every validated fixture is checked in CI.
 
 ---
 

@@ -162,6 +162,7 @@ func bodyUsesRealFixture(body string) bool {
 		"committedSonyFixture",
 		"committedGoProHero8",
 		"committedGoProMax",
+		"bootstrappedCanon550DFixture",
 		"bootstrappedDJIInspireFixture",
 		"bootstrappedDJIRoninFixture",
 		"requireBootstrappedFixture(",
