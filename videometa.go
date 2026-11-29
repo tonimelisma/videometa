@@ -465,36 +465,31 @@ func vendorNumericGPS(sourceTags SourceTags) (lat, lon float64, ok bool) {
 func vendorNamedGPS(sourceTags SourceTags) (lat, lon float64, ok bool) {
 	for _, namespace := range sourceTags.Namespaces() {
 		ns := sourceTags.Namespace(namespace)
-		names := ns.Find("AcquisitionRecordGroupItemName")
-		values := ns.Find("AcquisitionRecordGroupItemValue")
-		if len(names) == 0 || len(values) == 0 {
-			continue
-		}
-
-		pairs := len(names)
-		if len(values) < pairs {
-			pairs = len(values)
-		}
-
-		var latValue, latRef, lonValue, lonRef string
-		for i := 0; i < pairs; i++ {
-			name, ok := names[i].Value.(string)
+		// Pair each value with the name decoded just before it. The NRTM
+		// decoder emits a Name or Value only when it is non-empty, so zipping
+		// the two lists by index would mispair everything after an item that
+		// lacks one of them.
+		var latValue, latRef, lonValue, lonRef, pendingName string
+		for _, tag := range ns.All() {
+			text, ok := tag.Value.(string)
 			if !ok {
 				continue
 			}
-			value, ok := values[i].Value.(string)
-			if !ok {
-				continue
-			}
-			switch name {
-			case "Latitude":
-				latValue = value
-			case "LatitudeRef":
-				latRef = value
-			case "Longitude":
-				lonValue = value
-			case "LongitudeRef":
-				lonRef = value
+			switch tag.Tag {
+			case "AcquisitionRecordGroupItemName":
+				pendingName = text
+			case "AcquisitionRecordGroupItemValue":
+				switch pendingName {
+				case "Latitude":
+					latValue = text
+				case "LatitudeRef":
+					latRef = text
+				case "Longitude":
+					lonValue = text
+				case "LongitudeRef":
+					lonRef = text
+				}
+				pendingName = ""
 			}
 		}
 		if latValue == "" || latRef == "" || lonValue == "" || lonRef == "" {

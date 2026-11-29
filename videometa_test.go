@@ -821,6 +821,33 @@ func TestTagsGetLatLongVendorSonyNamedGPS(t *testing.T) {
 	c.Assert(math.Abs(lon-(-(122+20.0/60+57.480/3600))) < 0.000001, qt.IsTrue, qt.Commentf("lon=%f", lon))
 }
 
+// Validates: REQ-API-13, REQ-VENDOR-01
+func TestTagsGetLatLongVendorSonyNamedGPSWithUnpairedItems(t *testing.T) {
+	c := qt.New(t)
+
+	// The NRTM decoder emits an item's Name and Value only when non-empty, so
+	// an item without a value must not shift the pairing of later items.
+	var tags Tags
+	namespace := "Sony/meta/nrtm"
+	add := func(tag, value string) {
+		tags.Add(TagInfo{Source: VENDOR, Namespace: namespace, Tag: tag, Value: value})
+	}
+	add("AcquisitionRecordGroupItemName", "Status")
+	add("AcquisitionRecordGroupItemName", "LatitudeRef")
+	add("AcquisitionRecordGroupItemValue", "N")
+	add("AcquisitionRecordGroupItemName", "Latitude")
+	add("AcquisitionRecordGroupItemValue", "47;37;13.800")
+	add("AcquisitionRecordGroupItemName", "LongitudeRef")
+	add("AcquisitionRecordGroupItemValue", "W")
+	add("AcquisitionRecordGroupItemName", "Longitude")
+	add("AcquisitionRecordGroupItemValue", "122;20;57.480")
+
+	lat, lon, err := tags.GetLatLong()
+	c.Assert(err, qt.IsNil)
+	c.Assert(math.Abs(lat-(47+37.0/60+13.800/3600)) < 0.000001, qt.IsTrue, qt.Commentf("lat=%f", lat))
+	c.Assert(math.Abs(lon-(-(122+20.0/60+57.480/3600))) < 0.000001, qt.IsTrue, qt.Commentf("lon=%f", lon))
+}
+
 // Validates: REQ-API-13
 func TestTagsGetLatLongNoGPS(t *testing.T) {
 	c := qt.New(t)
