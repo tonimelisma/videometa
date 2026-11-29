@@ -4,7 +4,7 @@
   `[real-fixture]` marks a public support claim.
 - [Architecture](architecture.md): how it is built — data flow, file layout, box parser and
   routing table, decoders, `streamReader`, errors, testing, release.
-- [Decisions](adr/): one ADR per decision that shapes the code (0001-0014); each lists the old
+- [Decisions](adr/): one ADR per decision that shapes the code (0001-0015); each lists the old
   decision-registry IDs (D-01 ... D-31) it replaces.
 - [Lessons](lessons.md): rules learned the hard way, and problems still open.
 - [Fixture acquisition](fixture-acquisition.md): where each real fixture comes from, the gaps, and

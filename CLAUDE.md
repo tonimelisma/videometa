@@ -40,6 +40,9 @@ tagged `vX.Y.Z`; exiftool is its correctness oracle. It is a companion to
   part of the API. ([ADR 0011](docs/adr/0011-source-taxonomy-and-namespace-contract.md))
 - A support claim needs real-fixture evidence; synthetic media is regression coverage only.
   ([ADR 0012](docs/adr/0012-real-fixtures-back-support-claims.md))
+- Owner-recorded fixtures carry no private picture, sound or position: video/audio samples are
+  zeroed and GPS rewritten in place to a public landmark before commit.
+  ([ADR 0015](docs/adr/0015-owner-recorded-fixtures-are-redacted-in-place.md))
 - Embedded image metadata (EXIF/TIFF, XMP/RDF, IPTC-IIM), and container routes whose only purpose
   is carrying it (`uuid` EXIF/XMP, `XMP_`, `meta/iloc` image payloads, EXIF `ApplicationNotes`),
   are out of scope and never added back.

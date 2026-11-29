@@ -9,6 +9,7 @@ The rules are:
 - Bootstrap-downloadable validated fixtures stay in `testdata/` and are gitignored.
 - Synthetic or generated media can exist for parser regression tests, but they do not count as validation evidence.
 - Do not transcode, rewrap, or export through photo/video apps before copying the file into `testdata/`.
+- Owner-recorded fixtures are redacted in place before they are committed ([ADR 0015](adr/0015-owner-recorded-fixtures-are-redacted-in-place.md)): video and audio samples zeroed, GPS positions rewritten (same length) to the Space Needle, Seattle (47.6205 N, 122.3493 W). In `IMG_5179.MOV` that is the `Keys` ISO 6709 string, in `google.mp4` the `udta` ISO 6709 string, and in `sony_a6700.mp4` the NRTM XML `ExifGPS` values and every `rtmd` latitude and longitude. All other bytes are the camera's.
 - Because embedded image metadata is an explicit non-goal, we do **not** track fixtures whose only purpose is EXIF/XMP/IPTC-in-video validation.
 
 ## Quick Start
@@ -40,15 +41,15 @@ That script verifies the committed validated fixtures, bootstraps the downloadab
 
 | Local filename | Why it matters | Acquisition mode | Current source |
 |---|---|---|---|
-| `testdata/IMG_5179.MOV` | Apple / iPhone MOV fixture | Committed in repo | iPhone 15 Pro original recording |
-| `testdata/google.mp4` | Android phone clip with real smartphone metadata and GPS behavior | Committed in repo | Pixel 9 Pro original recording |
+| `testdata/IMG_5179.MOV` | Apple / iPhone MOV fixture | Committed in repo | iPhone 15 Pro original recording, redacted ([ADR 0015](adr/0015-owner-recorded-fixtures-are-redacted-in-place.md)) |
+| `testdata/google.mp4` | Android phone clip with real smartphone metadata and GPS behavior | Committed in repo | Pixel 9 Pro original recording, redacted ([ADR 0015](adr/0015-owner-recorded-fixtures-are-redacted-in-place.md)) |
 | `testdata/gopro_hero8.mp4` | GoPro HERO8 Black clip with real GoPro `udta`/GPMF metadata | Committed in repo | [gopro/gpmf-parser `samples/hero8.mp4`](https://github.com/gopro/gpmf-parser/blob/40a3826be167b7683a1500d68ef8faad560e7148/samples/hero8.mp4), MIT (see [GoPro samples](#gopro-samples)) |
 | `testdata/gopro_max_heromode.mp4` | GoPro MAX (HERO mode) clip with repeated GPMF device entries and GPS | Committed in repo | [gopro/gpmf-parser `samples/max-heromode.mp4`](https://github.com/gopro/gpmf-parser/blob/40a3826be167b7683a1500d68ef8faad560e7148/samples/max-heromode.mp4), MIT (see [GoPro samples](#gopro-samples)) |
 | `testdata/canon_eos_550d.mov` | Canon EOS camera MOV with Canon `moov/udta` strings and a QuickTime V1 sound entry with `chan` | Scriptable now, downloaded locally | [Internet Archive mirror of Flickr video 5561286486](https://archive.org/details/Flickr-5561286486), CC BY 2.0 (see [Canon EOS 550D](#canon-eos-550d)) |
 | `testdata/dji_inspire3_car_4k120_rec709.mov` | DJI drone fixture | Scriptable now, downloaded locally | [DJI Inspire 3 Samples](https://www.dji.com/inspire-3/samples) |
 | `testdata/panasonic_s5m2x.mov` | Panasonic LUMIX professional camera MOV: Panasonic `mdta` clip XML, a QuickTime V2 sound description and a timecode track | Scriptable now, downloaded locally | [Internet Archive: RATTLE Panasonic post-footage](https://archive.org/details/rattle-postfootage-panasonic), CC0 (see [Panasonic LUMIX S5IIX](#panasonic-lumix-s5iix)) |
 | `testdata/dji_ronin4d_4k_prores4444_25fps.mov` | Professional camera fixture beyond the existing Sony A6700 sample | Scriptable now, downloaded locally | [DJI Ronin 4D Samples](https://www.dji.com/ronin-4d/samples) |
-| `testdata/sony_a6700.mp4` | Sony professional-camera fixture | Committed in repo | Sony A6700 original recording |
+| `testdata/sony_a6700.mp4` | Sony professional-camera fixture | Committed in repo | Sony A6700 original recording, redacted ([ADR 0015](adr/0015-owner-recorded-fixtures-are-redacted-in-place.md)) |
 | `testdata/box64_extended_size.mp4` | Synthetic parser fixture for `size=1` 64-bit box sizes (regression coverage, not a support claim) | Committed in repo | Crafted from `testdata/minimal.mp4`, see [Crafted fixtures](#crafted-fixtures) |
 
 ## Remaining Fixture Gaps
