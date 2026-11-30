@@ -105,7 +105,7 @@ tagged `vX.Y.Z`; exiftool is its correctness oracle. It is a companion to
 ## Commands
 
 ```sh
-script/verify                       # everything CI checks, in one command (run before every push)
+script/verify                       # everything CI checks, in one command (CI runs it; see Increment lifecycle)
 CGO_ENABLED=0 go build ./...        # fast compile check
 go test -race ./...                 # the whole test suite
 go test -run TestName ./...         # one test by name
@@ -138,7 +138,10 @@ script/stage start | pre-merge <PR> | post-merge <PR>
 2. **Ready**: write the Definition of Ready in the PR body: the problem, requirement IDs or
    issue, acceptance criteria, what is out of scope.
 3. **Test first**, then implement with the instrumentation flywheel.
-4. **Verify** with the one verify command; it must be green before pushing.
+4. **Verify in CI, once.** Locally run only the tests you wrote or touched (red, then green) and
+   the seconds-long checks (format, lint). Never run the full suite or `script/verify` locally as
+   a pre-push gate: push, open the PR and let CI run it; do the docs while it runs. Reproduce a CI
+   failure locally with only the failing test.
 5. **Docs** (requirements, architecture, ADRs, lessons, this file) in the same PR.
 6. **Land**: PR, wait for `CI gate`, squash-merge, which releases (see Git, CI and PRs).
 7. **Report**: after the merge, one PR comment with the Definition of Done checklist and the final
@@ -157,18 +160,27 @@ of merged PRs. That information belongs in the PR and its comments.
   the body, and that a PR titled `fix...` changes a test.
 - `CI gate` is the one required check: a job that needs every other job. Wait for it
   (`script/stage pre-merge <PR>`), and fix every failure; never bypass it.
-- Squash-merge as soon as `CI gate` is green, without asking: in a cloud session with
+- Squash-merge as soon as `CI gate` is green, without asking, in every session with
   `gh api -X PUT repos/<owner>/<repo>/pulls/<N>/merge -f merge_method=squash -f sha=<head sha>`
-  (`script/stage post-merge <PR>` does this); locally with `gh pr merge --auto --squash`.
+  (`script/stage post-merge <PR>` does this). Never `gh pr merge`: it uses GraphQL, which cloud
+  sessions can't reach. A PR need not be up to date with main: the push to main tests the merged
+  tree again unless it is exactly the tree the PR tested (`script/ci-tested-tree`), and a
+  release ships only a main commit whose `CI gate` passed. A red main is fixed before new work.
+- CI never tests the same tree twice: slow jobs skip when `script/ci-tested-tree` finds the tree
+  already passed (a description edit, a re-run, an up-to-date merge); the weekly run always runs
+  everything.
 - Merging to main releases; nobody tags or publishes by hand.
 - The cloud sessions' GitHub proxy refuses tag pushes, branch deletion and GraphQL: use the REST
   API (`gh api`), and leave branch deletion to GitHub's delete-on-merge and the branch-cleanup
   workflow.
 - Commit messages: an imperative subject saying what changed; the body says why.
-- CI (`.github/workflows/ci.yml`): `verify` installs the pinned exiftool, restores the bootstrap
-  fixtures (cached by `script/fixture_bootstrap.tsv`) and runs `script/verify` with
-  `VIDEOMETA_REQUIRE_LOCAL_FIXTURES=1`; `process` runs `script/process-check` and, on PRs,
-  `script/pr-check`; `CI gate` needs both. It also runs weekly on main (Wednesday 05:37 UTC).
+- CI (`.github/workflows/ci.yml`): `tested` decides whether this tree already passed; `verify`
+  (skipped on an already-tested tree) installs the pinned exiftool, restores the bootstrap
+  fixtures (cached by `script/fixture_bootstrap.tsv`; a skipped run saves no cache, the next full
+  run does) and runs `script/verify` with `VIDEOMETA_REQUIRE_LOCAL_FIXTURES=1`; `process` runs
+  `script/process-check`, the `script/ci-tested-tree` self-test and, on PRs, `script/pr-check`;
+  `CI gate` needs all three. A new push to a PR cancels its older run; main and scheduled runs
+  always finish. It also runs weekly on main (Wednesday 05:37 UTC).
 - Release (`.github/workflows/release.yml`, [ADR 0014](docs/adr/0014-release-every-green-main-commit.md)):
   when CI succeeds on a push to main, it tags that commit `v<series>.<next patch>` and publishes
   the GitHub Release, with `docs/releases/<tag>.md` as the body if that file exists at the commit
@@ -192,7 +204,8 @@ An increment is done when every line holds; the final report marks each âœ… or â
 - [ ] Start stage clean: main CI, the last scheduled run and recent review comments were green or
       fixed first.
 - [ ] Tests first; the regression test's red output before the fix is quoted.
-- [ ] The verify command is green, and CI is green on the final commit.
+- [ ] The new and changed tests ran red, then green, locally; `CI gate` is green on the final
+      commit.
 - [ ] Traceability and doc checks (`script/process-check`, `script/pr-check`) are green.
 - [ ] Docs and CLAUDE.md are updated in the same PR.
 - [ ] Instrumentation reviewed on touched paths: what was added, what removed, or why it is
