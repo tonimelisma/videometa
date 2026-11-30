@@ -160,8 +160,9 @@ The decisions behind these requirements are ADRs in [adr/](adr/); the old decisi
   unverified: a legal property of `LICENSE`, not testable behavior.
 - **REQ-NF-10** When a pull request is opened or updated, or main changes, CI shall run
   formatting, lint, a CGO-free build, the race-enabled tests with coverage, the exiftool-backed
-  golden regeneration diff, and the traceability checks, and `CI gate` shall pass only when all of
-  them passed.
+  golden regeneration diff, and the traceability checks, unless that exact tree already passed
+  `CI gate` in an earlier run (a scheduled or manual run always runs them), and `CI gate` shall
+  pass only when all of them passed or were skipped that way.
   unverified: the workflow is the behavior itself (`.github/workflows/ci.yml`); every PR exercises
   it, and the gate was seen red when a job failed.
 - **REQ-NF-11** CI shall restore the bootstrap-downloadable validated fixtures and, with

@@ -1,7 +1,7 @@
 #!/bin/sh
 # Everything CI checks, in one command: formatting (gofumpt, goimports), golangci-lint, a CGO-free
 # build, the race-enabled tests with coverage, the exiftool golden regeneration diff, and the
-# requirement/doc traceability check. Run before every push.
+# requirement/doc traceability check. CI runs it; sessions don't run it locally before pushing.
 #
 # Needs gofumpt, goimports, golangci-lint and exiftool on PATH (script/setup-exiftool.sh installs
 # the pinned exiftool). CI also restores the bootstrap-downloadable fixtures first

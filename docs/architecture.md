@@ -44,7 +44,7 @@ Embedded image metadata payloads are intentionally not part of this pipeline. `v
 | ARCH-FILE-12 | `value.go` | Numeric tag-value coercion used by convenience APIs and golden comparisons | REQ-API-13, REQ-NF-04 |
 | ARCH-FILE-13 | `gen/main.go` | Golden file generator (grouped JSON + ordered occurrence goldens); exiftool runs with `IgnoreGroups` for embedded image metadata (EXIF, IPTC, XMP, PrintIM, Panasonic `PANA` maker notes) so neither those tags nor Composite tags derived from them reach the goldens | REQ-NF-04 |
 | ARCH-FILE-14 | `testdata/` | Test video files + grouped and ordered exiftool goldens | REQ-TEST-* |
-| ARCH-FILE-15 | `.github/workflows/ci.yml` | CI: `verify` (runs `script/verify` with the restored fixture corpus), `process` (traceability and PR description), and the single required `CI gate` | REQ-NF-10, REQ-NF-11 |
+| ARCH-FILE-15 | `.github/workflows/ci.yml` | CI: `tested` (`script/ci-tested-tree`: skip `verify` on an already-passed tree), `verify` (runs `script/verify` with the restored fixture corpus), `process` (traceability and PR description), and the single required `CI gate` | REQ-NF-10, REQ-NF-11 |
 | ARCH-FILE-16 | `.github/workflows/release.yml` | Release workflow: runs when CI passes on a push to `main`, tags that commit with the next patch of the `VERSION` series, and publishes the GitHub Release | REQ-NF-12 |
 | ARCH-FILE-17 | `VERSION`, `docs/releases/`, `script/verify`, `script/check-format.sh`, `script/process-check`, `script/pr-check`, `script/stage` | Release series, optional release notes, the one verify command, and the process checks | REQ-NF-10..13 |
 
